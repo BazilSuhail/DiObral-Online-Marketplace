@@ -1,0 +1,155 @@
+/* Global index.css already loads Tailwind (preflight + utilities). This file only adds the
+   Gesso theme and the utilities used by the home page, scanned from this folder only. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+/* components layer, not utilities: global index.css utilities must win for shared classes like `hidden md:block`. */
+@import "tailwindcss/utilities.css" layer(components) source(none);
+@source "../";
+
+/* Design tokens (Tailwind @theme must stay top level, outside any layer). */
+/* Original :root tokens, same names and values; static so they are always emitted on :root. */
+@theme static {
+  --paper: #ffffff;
+  --card: #ffffff;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --line-strong: #d1d5db;
+  --cobalt: #dc2626;
+  --lilac: #fecaca;
+  --ember: #e11d48;
+  --moss: #991b1b;
+  --cream: #ffffff;
+  --fs-micro: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+  --fs-xs: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
+  --fs-sm: clamp(0.9375rem, 0.88rem + 0.25vw, 1.125rem);
+  --fs-body: clamp(1rem, 0.94rem + 0.3vw, 1.25rem);
+  --fs-h3: clamp(1.25rem, 1.05rem + 0.8vw, 1.85rem);
+  --fs-h2: clamp(2.25rem, 1.2rem + 3.9vw, 5rem);
+  --fs-h1: clamp(2.3rem, 1.1rem + 5.6vw, 8rem);
+  --fs-statement: clamp(1.5rem, 0.85rem + 2.4vw, 3.25rem);
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --gutter: clamp(16px, 4vw, 72px);
+  --max: 1840px;
+  --nav-h: clamp(60px, 4.2vw, 76px);
+}
+
+/* Names already in a Tailwind namespace: declared directly (an alias would be a self-reference). */
+@theme static {
+  --font-body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-gesso-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-card: 0 1px 2px #17140f0f, 0 12px 28px -12px #17140f47;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-cobalt: var(--cobalt);
+  --color-lilac: var(--lilac);
+  --color-ember: var(--ember);
+  --color-moss: var(--moss);
+  --color-cream: var(--cream);
+
+  --text-micro: var(--fs-micro);
+  --text-xs2: var(--fs-xs);
+  --text-sm2: var(--fs-sm);
+  --text-body: var(--fs-body);
+  --text-h3: var(--fs-h3);
+  --text-h2: var(--fs-h2);
+  --text-h1: var(--fs-h1);
+  --text-statement: var(--fs-statement);
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+}
+
+@theme {
+  --radius-pill: 999px;
+
+  /* max-xs = source (width<=560px); md / max-md = source 821 / (width<=820px) */
+  --breakpoint-*: initial;
+  --breakpoint-xs: 561px;
+  --breakpoint-md: 821px;
+  --breakpoint-xl: 1500px;
+  --breakpoint-2xl: 2000px;
+}
+
+/* Page-level base rules. */
+@layer base {
+  /* Scoped to the home wrapper so other marketplace pages keep their own body styles. */
+  .gesso {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 var(--fs-body)/1.55 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  /* Not in preflight: svg max-width and the button cursor (Tailwind v4 dropped it). */
+  svg {
+    max-width: 100%;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+/* Animations: unlayered so reduced-motion overrides beat utilities. */
+@keyframes marquee {
+  to {
+    transform: translate(-100%);
+  }
+}
+
+.band__track {
+  animation: 30s linear infinite marquee;
+}
+
+.marquee__track {
+  animation: 38s linear infinite marquee;
+}
+
+.is-off > .marquee__track,
+.is-off > .band__track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track,
+  .band__track {
+    animation: none;
+  }
+
+  .plan__card {
+    transition: none;
+  }
+}
