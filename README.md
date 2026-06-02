@@ -4,6 +4,7 @@
 
 # DiObral Marketplace
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 [![Open Source Template](https://img.shields.io/badge/Open_Source-Template-blue?style=flat-square)](#contributing)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#contributing)
 [![Maintained](https://img.shields.io/badge/Maintained%3F-yes-brightgreen?style=flat-square)](#author)
@@ -247,6 +248,12 @@ DiObral-Online-Marketplace/
 ## Contributing
 
 Contributions are welcome. Open an issue to discuss a change, or send a pull request.
+
+---
+
+## License
+
+This project is licensed under the **MIT License**. You can use, copy, modify, merge, publish, distribute, sublicense and sell it, for any purpose, including commercial use. See [LICENSE](LICENSE) for the full text.
 
 ---
 
