@@ -14,6 +14,8 @@
 /dist
 *.bat
 *.txt
+public/home/photos
+public/home/video
 
 # misc
 .DS_Store

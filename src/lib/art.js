@@ -11,7 +11,7 @@ export function artSrc(id) {
   const key = id.toLowerCase();
   const rule = WIDTHS.find((r) => r.ids.test(id));
   if (!rule) throw new Error(`Unknown artwork id: ${id}`);
-  const files = rule.widths.map((w) => ({ w, url: `/photos/gesso/${key}-${w}.webp` }));
+  const files = rule.widths.map((w) => ({ w, url: `/home/photos/gesso/${key}-${w}.webp` }));
   return {
     src: files.at(-1).url, // widest, as the original bundle does
     srcSet: files.map((f) => `${f.url} ${f.w}w`).join(', '),

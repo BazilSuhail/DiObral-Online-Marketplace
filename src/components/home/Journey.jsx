@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { artSrc } from '../lib/art.js';
-import { REDUCED, DESKTOP, MOBILE, gsap, ScrollTrigger, useGSAP, offsetRect } from '../lib/motion.js';
+import { artSrc } from '../../lib/art.js';
+import { REDUCED, DESKTOP, MOBILE, gsap, ScrollTrigger, useGSAP, offsetRect } from '../../lib/motion.js';
 
 const TOOLS = [
   { tx: '14%', ty: '0%', icon: 'i-nib' },
@@ -185,26 +185,26 @@ export default function Journey() {
             <span className="text-[color:var(--moss)]">hand-picked</span> deals, DiObral{' '}
             <span className="w inline-grid align-[-0.12em] w-[1.05em] h-[1.05em] place-items-center rounded-[50%] bg-[var(--ink)] text-[color:var(--cream)] [&_svg]:w-[62%] [&_svg]:h-[62%]">
               <svg aria-hidden="true">
-                <use href="#i-palette" />
+                <use href="/home/sprite.svg#i-palette" />
               </svg>
             </span>{' '}
             brings you into one market of stores{' '}
             <span className="w inline-grid align-[-0.12em] w-[1.05em] h-[1.05em] place-items-center rounded-[50%] bg-[var(--ember)] text-[color:var(--cream)] [&_svg]:w-[62%] [&_svg]:h-[62%]">
               <svg aria-hidden="true">
-                <use href="#i-brush" />
+                <use href="/home/sprite.svg#i-brush" />
               </svg>
             </span>{' '}
             & shoppers.
           </p>
           <div className="flex justify-center gap-[10px] mt-[30px] [@media(width<=820px)]:mt-[20px] [font-size:inherit] [&_svg]:w-[0.7em] [&_svg]:h-[0.7em]" aria-hidden="true">
             <svg>
-              <use href="#i-nib" />
+              <use href="/home/sprite.svg#i-nib" />
             </svg>
             <svg>
-              <use href="#i-frame" />
+              <use href="/home/sprite.svg#i-frame" />
             </svg>
             <svg>
-              <use href="#i-stamp" />
+              <use href="/home/sprite.svg#i-stamp" />
             </svg>
           </div>
         </div>
@@ -212,7 +212,7 @@ export default function Journey() {
         <div className="vision grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-[clamp(28px,4vw,64px)] mt-[clamp(64px,10vh,120px)] [@media(width<=820px)]:mt-[calc(var(--section-y)_+_8px)] [@media(width<=820px)]:grid-cols-[minmax(0,1fr)] [html.pin-h_&]:absolute [html.pin-h_&]:inset-[var(--nav-h)_0_0] [html.pin-h_&]:m-0 [html.pin-h_&]:grid-cols-[minmax(0,1fr)_auto] min-[821px]:portrait:[html.pin-h_&]:grid-cols-[minmax(0,1fr)] min-[821px]:portrait:[html.pin-h_&]:content-center min-[821px]:portrait:[html.pin-h_&]:justify-items-center min-[821px]:portrait:[html.pin-h_&]:gap-[clamp(28px,3.5svh,56px)]">
           <div className="vision__copy min-[821px]:portrait:[html.pin-h_&]:w-[calc(var(--jw)_*_3_+_48px)] min-[821px]:portrait:[html.pin-h_&]:[--jw:min(300px,calc((100vw_-_2*var(--gutter)_-_48px)/3),calc((100svh_-_var(--nav-h)_-_560px)/2*0.75))]">
             <svg className="w-[22px] h-[22px] mb-[18px]" aria-hidden="true">
-              <use href="#i-eye" />
+              <use href="/home/sprite.svg#i-eye" />
             </svg>
             <h2 className="text-[clamp(2rem,1.1rem_+_2.8vw,4rem)] font-medium leading-[1.04] tracking-[-0.035em] text-balance">
               Our vision:
@@ -225,7 +225,7 @@ export default function Journey() {
             <a className="mt-[14px] inline-flex items-center gap-[6px] text-[length:var(--fs-sm)] font-medium [&_svg]:h-[15px] [&_svg]:w-[15px] [&_svg]:transition-[transform] [&_svg]:duration-[0.4s] [&_svg]:ease-[var(--ease-out)] hover:[&_svg]:[transform:translate(4px)] motion-reduce:[&_svg]:transition-none" href="#stories">
               Read more{' '}
               <svg aria-hidden="true">
-                <use href="#i-arrow" />
+                <use href="/home/sprite.svg#i-arrow" />
               </svg>
             </a>
             <div className="vision__tools relative mt-[28px] h-[clamp(150px,14vw,260px)] max-w-[clamp(300px,26vw,480px)] [@media(width<=820px)]:h-[150px]" aria-hidden="true">
@@ -236,7 +236,7 @@ export default function Journey() {
                   style={{ '--tx': tool.tx, '--ty': tool.ty }}
                 >
                   <svg>
-                    <use href={`#${tool.icon}`} />
+                    <use href={`/home/sprite.svg#${tool.icon}`} />
                   </svg>
                 </span>
               ))}
@@ -244,9 +244,9 @@ export default function Journey() {
           </div>
 
           <div className="relative p-[12px]">
-            <div className="panel__bg absolute inset-0 rounded-[var(--r-lg)] bg-[var(--card)] shadow-[0_1px_0_var(--line)]" />
+            <div className="panel__bg absolute inset-0 rounded-[var(--r-lg)] bg-transparent shadow-[0_1px_0_var(--line)]" />
             <div className="panel__chrome relative flex justify-between items-center gap-[12px] mb-[12px]">
-              <div className="flex gap-[4px] p-[4px] rounded-[999px] bg-[var(--paper)]" role="tablist" aria-label="Who the grid is for">
+              <div className="flex gap-[4px] p-[4px] rounded-[999px] bg-transparent" role="tablist" aria-label="Who the grid is for">
                 <button
                   id="tab-collector"
                   className="text-xs2 text-[color:var(--muted)] rounded-[999px] py-[9px] px-[18px] font-medium transition-[background-color,color] duration-[0.3s] aria-selected:bg-[var(--ink)] aria-selected:text-[color:var(--cream)]"
@@ -276,9 +276,9 @@ export default function Journey() {
                   Retailer
                 </button>
               </div>
-              <a className="inline-flex min-h-[36px] items-center gap-[6px] rounded-[999px] pr-[16px] pl-[12px] text-[length:var(--fs-xs)] font-medium [&_svg]:h-[14px] [&_svg]:w-[14px] bg-[var(--cream)] text-[color:var(--ink)]" href="#membership">
+              <a className="inline-flex min-h-[36px] items-center gap-[6px] rounded-[999px] pr-[16px] pl-[12px] text-[length:var(--fs-xs)] font-medium [&_svg]:h-[14px] [&_svg]:w-[14px] bg-transparent text-[color:var(--ink)]" href="#membership">
                 <svg aria-hidden="true">
-                  <use href="#i-plus" />
+                  <use href="/home/sprite.svg#i-plus" />
                 </svg>
                 Sign up
               </a>
@@ -316,7 +316,7 @@ export default function Journey() {
           </div>
         </div>
 
-        <article className="journey__info hidden [html.pin-h_&]:block [html.pin-h_&]:absolute [html.pin-h_&]:top-0 [html.pin-h_&]:left-0 [html.pin-h_&]:z-[2] [html.pin-h_&]:bg-[var(--card)] [html.pin-h_&]:w-[clamp(180px,14vw,260px)] [html.pin-h_&]:shadow-[var(--shadow-card)] [html.pin-h_&]:opacity-0 [html.pin-h_&]:rounded-[14px] [html.pin-h_&]:p-[clamp(14px,1.2vw,20px)] [&_h3]:text-body [&_h3]:mt-[4px] [&_h3]:font-semibold [&_h3]:leading-[1.2] [&_p]:text-micro [&_p]:text-[color:var(--muted)] [&_p]:mt-[26px] [&_p]:leading-[1.45]" aria-hidden="true">
+        <article className="journey__info hidden [html.pin-h_&]:block [html.pin-h_&]:absolute [html.pin-h_&]:top-0 [html.pin-h_&]:left-0 [html.pin-h_&]:z-[2] [html.pin-h_&]:bg-transparent [html.pin-h_&]:w-[clamp(180px,14vw,260px)] [html.pin-h_&]:shadow-[var(--shadow-card)] [html.pin-h_&]:opacity-0 [html.pin-h_&]:rounded-[14px] [html.pin-h_&]:p-[clamp(14px,1.2vw,20px)] [&_h3]:text-body [&_h3]:mt-[4px] [&_h3]:font-semibold [&_h3]:leading-[1.2] [&_p]:text-micro [&_p]:text-[color:var(--muted)] [&_p]:mt-[26px] [&_p]:leading-[1.45]" aria-hidden="true">
           <span className="block w-[18px] h-[18px] ml-auto rounded-[50%] border-[5px] border-solid border-[color:var(--ink)]" />
           <h3>Where stores meet shoppers</h3>
           <p>Retailers list products, and shoppers save favourites to their wishlist.</p>

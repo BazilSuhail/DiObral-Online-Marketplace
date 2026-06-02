@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { artSrc } from '../lib/art.js';
-import { REDUCED, gsap } from '../lib/motion.js';
+import { artSrc } from '../../lib/art.js';
+import { REDUCED, gsap } from '../../lib/motion.js';
 
 const SIZES = '(min-width: 821px) 17vw, 45vw';
 
@@ -85,22 +85,22 @@ export default function Collection() {
         </ul>
         <div className="flex items-center gap-[8px] mt-[22px]">
           <button
-            className="grid h-[44px] w-[44px] place-items-center rounded-[50%] [box-shadow:inset_0_0_0_1px_var(--line-strong)] transition-[background-color] duration-[0.3s] ease-[ease] hover:bg-[var(--card)] [&_svg]:h-[18px] [&_svg]:w-[18px]"
+            className="grid h-[44px] w-[44px] place-items-center rounded-[50%] [box-shadow:inset_0_0_0_1px_var(--line-strong)] transition-[background-color] duration-[0.3s] ease-[ease] hover:bg-transparent [&_svg]:h-[18px] [&_svg]:w-[18px]"
             type="button"
             data-rail="-1"
             aria-label="Previous products"
             onClick={() => scrollRail(-1)}
           >
-            <svg aria-hidden="true"><use href="#i-left" /></svg>
+            <svg aria-hidden="true"><use href="/home/sprite.svg#i-left" /></svg>
           </button>
           <button
-            className="grid h-[44px] w-[44px] place-items-center rounded-[50%] [box-shadow:inset_0_0_0_1px_var(--line-strong)] transition-[background-color] duration-[0.3s] ease-[ease] hover:bg-[var(--card)] [&_svg]:h-[18px] [&_svg]:w-[18px]"
+            className="grid h-[44px] w-[44px] place-items-center rounded-[50%] [box-shadow:inset_0_0_0_1px_var(--line-strong)] transition-[background-color] duration-[0.3s] ease-[ease] hover:bg-transparent [&_svg]:h-[18px] [&_svg]:w-[18px]"
             type="button"
             data-rail="1"
             aria-label="Next products"
             onClick={() => scrollRail(1)}
           >
-            <svg aria-hidden="true"><use href="#i-right" /></svg>
+            <svg aria-hidden="true"><use href="/home/sprite.svg#i-right" /></svg>
           </button>
           <span className="flex-1 h-[2px] ml-[16px] relative overflow-hidden bg-[var(--line)]" aria-hidden="true">
             <span

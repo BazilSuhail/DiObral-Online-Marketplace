@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { REDUCED, DESKTOP, MOBILE, gsap, ScrollTrigger, useGSAP, offsetRect } from '../lib/motion.js';
-import { playWhenInView } from '../lib/observe.js';
+import { REDUCED, DESKTOP, MOBILE, gsap, ScrollTrigger, useGSAP, offsetRect } from '../../lib/motion.js';
+import { playWhenInView } from '../../lib/observe.js';
 
 const BOX = ['left', 'top', 'width', 'height'];
 
@@ -8,10 +8,10 @@ const BOX = ['left', 'top', 'width', 'height'];
 function artProps(id) {
   const key = id.toLowerCase();
   const [small, large] = id === 'G0' ? [720, 1280] : [480, 960];
-  const src = `/photos/gesso/${key}-${small}.webp`;
+  const src = `/home/photos/gesso/${key}-${small}.webp`;
   return {
     src,
-    srcSet: `${src} ${small}w, /photos/gesso/${key}-${large}.webp ${large}w`,
+    srcSet: `${src} ${small}w, /home/photos/gesso/${key}-${large}.webp ${large}w`,
   };
 }
 
@@ -160,13 +160,13 @@ export default function Gallery() {
     >
       <div className="wall relative [html.pin-h_&]:h-[100svh] [html.pin-h_&]:pt-[var(--nav-h)] [html.pin-h_&]:place-items-center [html.pin-h_&]:grid w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto">
         <div
-          className="dock mx-auto mt-0 mb-[48px] flex w-fit items-center justify-center gap-[10px] rounded-[18px] bg-[var(--card)] [box-shadow:var(--shadow-card)] py-[8px] px-[12px] [@media(width<=820px)]:mb-[24px] [@media(width<=820px)]:gap-[4px] [@media(width<=820px)]:py-[6px] [@media(width<=820px)]:px-[8px] [html.pin-h_&]:absolute [html.pin-h_&]:top-[calc(var(--nav-h)_+_3vh)] [html.pin-h_&]:right-0 [html.pin-h_&]:left-0 [html.pin-h_&]:z-[1] [html.pin-h_&]:mx-auto [html.pin-h_&]:my-0"
+          className="dock mx-auto mt-0 mb-[48px] flex w-fit items-center justify-center gap-[10px] rounded-[18px] bg-transparent [box-shadow:var(--shadow-card)] py-[8px] px-[12px] [@media(width<=820px)]:mb-[24px] [@media(width<=820px)]:gap-[4px] [@media(width<=820px)]:py-[6px] [@media(width<=820px)]:px-[8px] [html.pin-h_&]:absolute [html.pin-h_&]:top-[calc(var(--nav-h)_+_3vh)] [html.pin-h_&]:right-0 [html.pin-h_&]:left-0 [html.pin-h_&]:z-[1] [html.pin-h_&]:mx-auto [html.pin-h_&]:my-0"
           aria-hidden="true"
         >
           {DOCK.map(({ icon, className }) => (
             <span key={icon} className={className}>
               <svg aria-hidden="true" className="w-[55%] h-[55%]">
-                <use href={`#${icon}`} />
+                <use href={`/home/sprite.svg#${icon}`} />
               </svg>
             </span>
           ))}
@@ -194,7 +194,7 @@ export default function Gallery() {
                   className="feature__video [&[hidden]]:hidden"
                   data-video="V2"
                   data-fallback="G0"
-                  poster="/photos/gesso/feature-poster.webp"
+                  poster="/home/photos/gesso/feature-poster.webp"
                   muted
                   loop
                   playsInline
@@ -202,20 +202,20 @@ export default function Gallery() {
                   aria-hidden="true"
                 >
                   <source
-                    src="/video/gesso/feature-lg.mp4"
+                    src="/home/video/gesso/feature-lg.mp4"
                     type="video/mp4"
                     media="(min-width: 821px)"
                   />
-                  <source src="/video/gesso/feature-sm.mp4" type="video/mp4" />
+                  <source src="/home/video/gesso/feature-sm.mp4" type="video/mp4" />
                 </video>
-                <span className="feature__like z-[2] absolute top-[12px] right-[12px] min-h-[30px] p-[0_12px_0_10px] inline-flex items-center gap-[6px] rounded-[999px] text-[length:var(--fs-xs)] font-medium [&_svg]:h-[14px] [&_svg]:w-[14px] bg-[var(--cream)] text-[color:var(--ink)]">
+                <span className="feature__like z-[2] absolute top-[12px] right-[12px] min-h-[30px] p-[0_12px_0_10px] inline-flex items-center gap-[6px] rounded-[999px] text-[length:var(--fs-xs)] font-medium [&_svg]:h-[14px] [&_svg]:w-[14px] bg-transparent text-[color:var(--ink)]">
                   <svg aria-hidden="true" className="w-[12px] h-[12px] [color:var(--ember)]">
-                    <use href="#i-heart" />
+                    <use href="/home/sprite.svg#i-heart" />
                   </svg>
                   Save
                 </span>
                 <span className="feature__chip z-[2] absolute top-[30%] left-[14px] inline-block rounded-[999px] bg-[var(--c)] px-[12px] py-[7px] text-[length:var(--fs-xs)] leading-[1] font-medium whitespace-nowrap text-[color:var(--cream)] after:absolute after:bottom-[-6px] after:left-[12px] after:border-[6px] after:border-[#0000] after:border-t-[color:var(--c)] after:border-b-0 after:content-[''] [--c:var(--ember)]">@store</span>
-                <span className="feature__name z-[2] absolute bottom-[12px] left-[12px] flex items-center gap-[8px] rounded-[999px] bg-[#fbfaf6eb] p-[5px_12px_5px_5px] text-[length:var(--fs-xs)] font-[600] leading-[1.15] [&_small]:block [&_small]:font-[400] [&_small]:[color:var(--muted)]">
+                <span className="feature__name z-[2] absolute bottom-[12px] left-[12px] flex items-center gap-[8px] rounded-[999px] bg-transparent p-[5px_12px_5px_5px] text-[length:var(--fs-xs)] font-[600] leading-[1.15] [&_small]:block [&_small]:font-[400] [&_small]:[color:var(--muted)]">
                   <span className="rounded-[50%] w-[32px] h-[32px] relative overflow-hidden bg-[var(--line)] [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>video]:h-full [&>video]:w-full [&>video]:object-cover">
                     <img
                       data-art="G0"

@@ -4,7 +4,8 @@
 @import "tailwindcss/theme.css" layer(theme);
 /* components layer, not utilities: global index.css utilities must win for shared classes like `hidden md:block`. */
 @import "tailwindcss/utilities.css" layer(components) source(none);
-@source "../";
+@source "../pages/home";
+@source "../components/home";
 
 /* Design tokens (Tailwind @theme must stay top level, outside any layer). */
 /* Original :root tokens, same names and values; static so they are always emitted on :root. */
@@ -38,8 +39,8 @@
 
 /* Names already in a Tailwind namespace: declared directly (an alias would be a self-reference). */
 @theme static {
-  --font-body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-gesso-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --font-body: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-gesso-mono: 'Poppins', ui-sans-serif, system-ui, sans-serif;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --shadow-card: 0 1px 2px #17140f0f, 0 12px 28px -12px #17140f47;
 }
@@ -86,7 +87,7 @@
 @layer base {
   /* Scoped to the home wrapper so other marketplace pages keep their own body styles. */
   .gesso {
-    background: var(--paper);
+    background: transparent;
     color: var(--ink);
     font: 400 var(--fs-body)/1.55 var(--font-body);
     -webkit-font-smoothing: antialiased;

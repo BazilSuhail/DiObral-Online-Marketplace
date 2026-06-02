@@ -1,20 +1,18 @@
 import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
-import { REDUCED, gsap, useGSAP, ScrollTrigger } from './lib/motion.js';
-import Sprite from './Sprite.jsx';
-import Hero from './components/Hero.jsx';
-import Market from './components/Market.jsx';
-import Studio from './components/Studio.jsx';
-import Trust from './components/Trust.jsx';
-import Journey from './components/Journey.jsx';
-import People from './components/People.jsx';
-import Stories from './components/Stories.jsx';
-import Collection from './components/Collection.jsx';
-import Gallery from './components/Gallery.jsx';
-import Membership from './components/Membership.jsx';
-import Band from './components/Band.jsx';
-import Closing from './components/Closing.jsx';
-import './styles/gesso.css';
+import { REDUCED, gsap, useGSAP, ScrollTrigger } from '../../lib/motion.js';
+import Hero from '../../components/home/Hero.jsx';
+import Market from '../../components/home/Market.jsx';
+import Studio from '../../components/home/Studio.jsx';
+import Trust from '../../components/home/Trust.jsx';
+import Journey from '../../components/home/Journey.jsx';
+import People from '../../components/home/People.jsx';
+import Stories from '../../components/home/Stories.jsx';
+import Collection from '../../components/home/Collection.jsx';
+import Gallery from '../../components/home/Gallery.jsx';
+import Membership from '../../components/home/Membership.jsx';
+import Band from '../../components/home/Band.jsx';
+import '../../styles/gesso.css';
 
 export default function Home() {
   const mainRef = useRef(null);
@@ -96,7 +94,6 @@ export default function Home() {
 
   return (
     <div className="gesso relative">
-      <Sprite />
       <main id="main" ref={mainRef} className="overflow-x-clip [@media(width<=820px)]:[--section-y:clamp(32px,5vw_+_16px,60px)]">
         <Hero />
         <Market />
@@ -108,8 +105,7 @@ export default function Home() {
         <Collection />
         <Gallery />
         <Membership />
-        <Band />
-        <Closing />
+        <Band /> 
       </main>
     </div>
   );

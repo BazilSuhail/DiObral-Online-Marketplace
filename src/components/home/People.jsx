@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import { REDUCED, gsap, useGSAP } from '../lib/motion.js';
-import { artSrc } from '../lib/art.js';
+import { REDUCED, gsap, useGSAP } from '../../lib/motion.js';
+import { artSrc } from '../../lib/art.js';
 
 const TOP_BAND = [
   { art: 'D1', s: 84, o: 6, sp: 1.2 },
@@ -75,7 +75,7 @@ export default function People() {
         <Avatars items={TOP_BAND} />
       </div>
       <div className="text-center py-[clamp(28px,6vh,64px)] [@media(width<=820px)]:py-[20px] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto">
-        <svg className="w-[28px] h-[28px] text-[var(--cobalt)] mt-0 mx-auto mb-[16px]" aria-hidden="true"><use href="#i-mark" /></svg>
+        <svg className="w-[28px] h-[28px] text-[var(--cobalt)] mt-0 mx-auto mb-[16px]" aria-hidden="true"><use href="/home/sprite.svg#i-mark" /></svg>
         <h2 className="split text-[length:var(--fs-h2)] font-medium leading-[1.04] tracking-[-0.035em] text-balance">
           There's a store
           <br />

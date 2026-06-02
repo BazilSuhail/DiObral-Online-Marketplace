@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef } from 'react';
-import { pauseWhenOffscreen } from '../lib/observe.js';
-import { REDUCED, gsap, useGSAP } from '../lib/motion.js';
+import { pauseWhenOffscreen } from '../../lib/observe.js';
+import { REDUCED, gsap, useGSAP } from '../../lib/motion.js';
 
 const MARQUEE = [
   { label: 'Shop every store', id: 'A3' },
@@ -33,8 +33,8 @@ function MarqueeTrack() {
             <img
               data-art={item.id}
               data-sizes="80px"
-              src={`/photos/gesso/${item.id.toLowerCase()}-480.webp`}
-              srcSet={`/photos/gesso/${item.id.toLowerCase()}-480.webp 480w, /photos/gesso/${item.id.toLowerCase()}-960.webp 960w`}
+              src={`/home/photos/gesso/${item.id.toLowerCase()}-480.webp`}
+              srcSet={`/home/photos/gesso/${item.id.toLowerCase()}-480.webp 480w, /home/photos/gesso/${item.id.toLowerCase()}-960.webp 960w`}
               sizes="80px"
               alt=""
               loading="lazy"
@@ -84,11 +84,11 @@ export default function Band() {
           {TOKENS.map((t) => (
             <span
               key={t.icon}
-              className="token absolute left-[var(--l)] bottom-[calc(18px_+_var(--b))] grid h-[clamp(40px,3.4vw,64px)] w-[clamp(40px,3.4vw,64px)] place-items-center rounded-[50%] bg-[var(--cream)] [box-shadow:inset_0_0_0_1.5px_var(--ink)] [@media(width<=820px)]:h-[36px] [@media(width<=820px)]:w-[36px] [&_svg]:h-[48%] [&_svg]:w-[48%] [&_svg]:[transform:rotate(var(--r))] [@media(width<=820px)]:[&_svg]:h-[18px] [@media(width<=820px)]:[&_svg]:w-[18px]"
+              className="token absolute left-[var(--l)] bottom-[calc(18px_+_var(--b))] grid h-[clamp(40px,3.4vw,64px)] w-[clamp(40px,3.4vw,64px)] place-items-center rounded-[50%] bg-transparent [box-shadow:inset_0_0_0_1.5px_var(--ink)] [@media(width<=820px)]:h-[36px] [@media(width<=820px)]:w-[36px] [&_svg]:h-[48%] [&_svg]:w-[48%] [&_svg]:[transform:rotate(var(--r))] [@media(width<=820px)]:[&_svg]:h-[18px] [@media(width<=820px)]:[&_svg]:w-[18px]"
               style={{ '--l': t.l, '--b': t.b, '--r': t.r }}
             >
               <svg aria-hidden="true">
-                <use href={`#${t.icon}`} />
+                <use href={`/home/sprite.svg#${t.icon}`} />
               </svg>
             </span>
           ))}

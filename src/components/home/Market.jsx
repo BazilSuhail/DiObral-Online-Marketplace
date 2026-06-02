@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import { REDUCED, gsap, useGSAP } from '../lib/motion.js';
-import { artSrc } from '../lib/art.js';
+import { REDUCED, gsap, useGSAP } from '../../lib/motion.js';
+import { artSrc } from '../../lib/art.js';
 
 const CASCADE = [
   { art: 'A5', alt: 'Gouache face covering one eye, ringed in vermilion' },

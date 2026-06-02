@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { REDUCED, gsap, ScrollTrigger, useGSAP } from '../lib/motion.js';
+import { REDUCED, gsap, ScrollTrigger, useGSAP } from '../../lib/motion.js';
 
 const PLANS = [
   {
@@ -53,7 +53,7 @@ export default function Membership() {
     >
       <div>
         <svg className="mb-[16px] h-[28px] w-[28px]" aria-hidden="true">
-          <use href="#i-stamp" />
+          <use href="/home/sprite.svg#i-stamp" />
         </svg>
         <h2 className="split text-[length:var(--fs-h2)] font-medium leading-[1.04] tracking-[-0.035em] text-balance" ref={titleRef}>
           <span className="w inline-block">Join DiObral</span>
@@ -79,7 +79,7 @@ export default function Membership() {
             <div
               className={
                 'plan__card min-h-[calc(var(--pw)*1.05)] [box-shadow:var(--shadow-card)] [transform:rotate(var(--t))] [transition:transform_0.6s_var(--ease-out)] motion-reduce:[transition:none] rounded-[clamp(14px,1.2vw,22px)] flex flex-col p-[clamp(12px,1.3vw,24px)] [.plan:hover_&]:[transform:rotate(0)_translateY(-8px)] [@media(width<=560px)]:[transform:rotate(calc(var(--t)*0.4))] [@media(width<=560px)]:min-h-0' +
-                (plan.popular ? ' bg-[var(--cobalt)] [color:var(--cream)]' : ' bg-[var(--card)]')
+                (plan.popular ? ' bg-[var(--cobalt)] [color:var(--cream)]' : ' bg-transparent')
               }
             >
               <p className="flex items-center justify-between gap-[6px] font-medium [font-size:var(--fs-sm)]">
@@ -87,7 +87,7 @@ export default function Membership() {
                 {plan.popular && (
                   <>
                     {' '}
-                    <span className="rounded-[999px] bg-[var(--cream)] px-[9px] py-[4px] [color:var(--cobalt)] [font-size:var(--fs-micro)]">
+                    <span className="rounded-[999px] bg-transparent px-[9px] py-[4px] [color:var(--cobalt)] [font-size:var(--fs-micro)]">
                       Stores
                     </span>
                   </>

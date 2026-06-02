@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { pauseWhenOffscreen } from '../lib/observe.js';
+import { pauseWhenOffscreen } from '../../lib/observe.js';
 
 const LOGOS = [
   { v: 'a', glyph: 'g-ring', text: 'Northwall' },
@@ -47,7 +47,7 @@ export default function Trust() {
             <li key={logo.text} className={`${LOGO_BASE} ${LOGO_VARIANT[logo.v]}`}>
               {logo.glyph && (
                 <svg aria-hidden="true" className="w-[1.2em] h-[1.2em]">
-                  <use href={`#${logo.glyph}`} />
+                  <use href={`/home/sprite.svg#${logo.glyph}`} />
                 </svg>
               )}
               {logo.text}
@@ -59,7 +59,7 @@ export default function Trust() {
             <li key={logo.text} className={`${LOGO_BASE} ${LOGO_VARIANT[logo.v]}`}>
               {logo.glyph && (
                 <svg className="w-[1.2em] h-[1.2em]">
-                  <use href={`#${logo.glyph}`} />
+                  <use href={`/home/sprite.svg#${logo.glyph}`} />
                 </svg>
               )}
               {logo.text}

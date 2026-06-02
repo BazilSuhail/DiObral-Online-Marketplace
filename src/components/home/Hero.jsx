@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { artSrc } from '../lib/art.js';
-import { REDUCED, gsap, useGSAP } from '../lib/motion.js';
+import { artSrc } from '../../lib/art.js';
+import { REDUCED, gsap, useGSAP } from '../../lib/motion.js';
 
 const CARDS = [
   { x: -3, y: 20, r: -11, art: 'A2', alt: 'Ballpoint sketches of arches collaged with a marble statue head' },

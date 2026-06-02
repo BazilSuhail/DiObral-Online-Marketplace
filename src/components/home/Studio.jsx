@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { REDUCED, gsap, useGSAP } from '../lib/motion.js';
-import { playWhenInView } from '../lib/observe.js';
+import { REDUCED, gsap, useGSAP } from '../../lib/motion.js';
+import { playWhenInView } from '../../lib/observe.js';
 
 export default function Studio() {
   const videoRef = useRef(null);
@@ -46,15 +46,15 @@ export default function Studio() {
           ref={videoRef}
           className="studio__video absolute top-[-6%] left-0 h-[112%] w-full object-cover [object-position:50%_45%] [@media(width<=820px)]:[object-position:68%_50%]"
           data-video="V1"
-          poster="/photos/gesso/banner-poster.webp"
+          poster="/home/photos/gesso/banner-poster.webp"
           muted
           loop
           playsInline
           preload="none"
           aria-label="Portrait of a shopper in tinted sunglasses against a blue backdrop"
         >
-          <source src="/video/gesso/banner-lg.mp4" type="video/mp4" media="(min-width: 901px)" />
-          <source src="/video/gesso/banner-sm.mp4" type="video/mp4" />
+          <source src="/home/video/gesso/banner-lg.mp4" type="video/mp4" media="(min-width: 901px)" />
+          <source src="/home/video/gesso/banner-sm.mp4" type="video/mp4" />
         </video>
         <button
           className="absolute bottom-[18px] left-[18px] z-[2] [&_svg]:h-[12px] [&_svg]:w-[12px] inline-flex min-h-[36px] items-center gap-[6px] rounded-[999px] bg-[var(--ink)] pr-[16px] pl-[12px] text-[length:var(--fs-xs)] font-medium text-[color:var(--cream)]"
@@ -62,7 +62,7 @@ export default function Studio() {
           aria-pressed={!playing}
           onClick={() => setPlaying((p) => !p)}
         >
-          <svg aria-hidden="true"><use href={`#${playing ? 'i-pause' : 'i-play'}`} /></svg>
+          <svg aria-hidden="true"><use href={`/home/sprite.svg#${playing ? 'i-pause' : 'i-play'}`} /></svg>
           <span>{playing ? 'Pause' : 'Play'}</span>
         </button>
       </div>
