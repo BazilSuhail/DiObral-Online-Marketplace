@@ -1,40 +1,32 @@
+<p align="center">
+  <img src="public/diobral.webp" width="140" alt="DiObral logo" />
+</p>
+
 # DiObral Marketplace
 
-[![Version](https://img.shields.io/badge/version-0.0.0-blue?style=flat-square)](package.json)
-[![License](https://img.shields.io/badge/License-Bazil_Suhail_Hobby-yellow?style=flat-square)](LICENSE)
+[![Open Source Template](https://img.shields.io/badge/Open_Source-Template-blue?style=flat-square)](#contributing)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#contributing)
-[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-brightgreen?style=flat-square)](#)
+[![Maintained](https://img.shields.io/badge/Maintained%3F-yes-brightgreen?style=flat-square)](#author)
 
-**Author:** [**Bazil Suhail**](https://github.com/BazilSuhail/)
+**An open-source, multi-vendor e-commerce frontend template** with a motion-rich storefront, retailer store pages, cart and checkout, order tracking, and an AI shopping assistant that can search products, manage the cart and place orders by voice or text.
 
----
+Fork it, rebrand it, and build your own marketplace on top of it.
 
-## What is DiObral Marketplace?
-
-**DiObral Marketplace** is a premium, multi-vendor e-commerce frontend built for the DiObral Online Marketplace. It provides a seamless, visually refined shopping experience where customers browse products, manage carts, place orders, track purchases, and interact with an AI-powered shopping assistant — all within a responsive, motion-rich interface.
-
-> **DiObral** = *Digital* + *Obral* (Indonesian for "wholesale/market") — a digital marketplace built for scale, speed, and intelligent shopping.
-
-> ### Mermaid Diagrams
-> Head straight to the **[Architecture & Flows →](#mermaid-diagrams)** section at the very end of this README,
-> or [click here to jump to the diagrams](#mermaid-diagrams).
+> [!IMPORTANT]
+> This repository is the **frontend only**. It needs the **[DiObral Server](https://github.com/BazilSuhail/DiObral-Server/)** running (default `http://localhost:3000`) for products, accounts, orders and the assistant. The **[DiObral Mobile App](https://github.com/BazilSuhail/DiObral-Mobile-App)** is a separate project.
 
 ---
 
+## Live App & Related Repositories
 
-## The Stack
+| Project | Link |
+|---------|------|
+| **Live app** | _add your deployed URL here_ |
+| **This repo (frontend)** | [DiObral-Online-Marketplace](https://github.com/BazilSuhail/DiObral-Online-Marketplace) |
+| **Server (API)** | [DiObral-Server](https://github.com/BazilSuhail/DiObral-Server/) |
+| **Mobile app** | [DiObral-Mobile-App](https://github.com/BazilSuhail/DiObral-Mobile-App) |
 
-[![React](https://img.shields.io/badge/React-19.3.0-61DAFB?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-8.3.2-646C44?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![React Router](https://img.shields.io/badge/React_Router-7.18.4-CA2E2E?style=flat-square&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
-[![TanStack Query](https://img.shields.io/badge/TanStack_Query-5.104.1-FF4154?style=flat-square&logo=reactquery&logoColor=white)](https://tanstack.com/query)
-[![Zustand](https://img.shields.io/badge/Zustand-5.0.15-363636?style=flat-square&logo=zustand&logoColor=white)](https://zustand-demo.pmnd.rs/)
-[![Motion](https://img.shields.io/badge/Motion-12.43.0-ED5A9F?style=flat-square&logo=framer&logoColor=white)](https://motion.dev/)
-[![Lenis](https://img.shields.io/badge/Lenis-1.3.26-000000?style=flat-square&logo=javascript&logoColor=white)](https://lenis.darkroom.engineering/)
-[![Stripe](https://img.shields.io/badge/Stripe-9.17.0-635BFF?style=flat-square&logo=stripe&logoColor=white)](https://stripe.com/)
-[![Oxlint](https://img.shields.io/badge/Oxlint-1.86.0-000000?style=flat-square&logo=npm&logoColor=white)](https://oxc.rs/)
-[![Bun](https://img.shields.io/badge/Bun-1.3.0-000000?style=flat-square&logo=bun&logoColor=white)](https://bun.sh/)
+> **DiObral** = *Digital* + *Obral* (Indonesian for "wholesale/market").
 
 ---
 
@@ -44,156 +36,131 @@
 
 | Feature | Description |
 |---------|-------------|
-| **Homepage** | Immersive hero, animated counters, partner logos, featured products, and testimonials |
-| **Product Catalog** | Advanced filtering (price, category), sorting, grid/list views, debounced search, URL-synced filters |
-| **Product Details** | Image gallery with navigation, size selector, quantity stepper, related products, full specs modal |
-| **Shopping Cart** | Real-time quantity adjustments, automatic subtotal/discount/shipping calculations, hybrid persistence |
-| **Checkout** | Multi-step secure checkout with shipping address and order confirmation |
-| **Order Tracking** | View past orders, track status (pending → shipped → delivered), order grouping |
-| **Wishlist** | Save favorite products across sessions, wishlist toggle with heart animation |
-| **Follow Stores** | Follow preferred retailers for updates, follower count display |
-| **Reviews & Ratings** | Submit star ratings and written feedback, aggregated metrics per product and store |
-| **Bundles** | Purchase curated product bundles at discounted prices |
-| **AI Shopping Assistant** | Voice/text agentic bot that searches products, manages cart, places orders, and answers questions |
-| **Authentication** | Secure registration, login, profile management, role-based access |
+| **Home Page** | Scroll-driven hero, featured collection, store spotlight, partner logos and motion-led sections |
+| **Product Catalog** | Filtering by price and category, sorting, grid/list views, debounced search, URL-synced filters |
+| **Product Details** | Image gallery with thumbnails, size selector, quantity stepper, related products and reviews |
+| **Shopping Cart** | Quantity adjustments, live subtotal, discount and shipping totals, cart modal |
+| **Checkout** | Multi-step checkout with shipping address, order summary and Stripe payment |
+| **Order Tracking** | Order history, status (pending → shipped → delivered), order detail pages |
+| **Wishlist** | Save favourites, heart toggle with animation, wishlist page |
+| **Bundles** | Browse and buy curated bundles at a discount |
+| **Reviews & Ratings** | Star ratings and written reviews for products and stores |
+| **Authentication** | Sign up, sign in, profile management |
+
+### AI Shopping Assistant
+
+- **Voice or text**: type, or speak your request and see it transcribed
+- **Agentic actions**: searches products, manages the cart and places orders through tool calls, with confirmation cards before anything is purchased
+- **Persistent dock**: the assistant stays open while you navigate between pages
+- **Session memory**: chat history is kept in `sessionStorage` for the current browser session
 
 ### Retailer-Facing
 
 | Feature | Description |
 |---------|-------------|
-| **Store Discovery** | Browse all stores, search by name, view storefronts with stats and products |
-| **Store Detail** | Store hero, product grid, bundles, categories, store reviews, follow/unfollow |
+| **Store Discovery** | Browse all stores, search by name, open storefronts with stats and products |
+| **Store Detail** | Store hero, product grid, bundles, categories, reviews, follow/unfollow |
 | **Store Reviews** | Rate and review stores with aggregated metrics |
 
 ### Platform & UX
 
 | Feature | Description |
 |---------|-------------|
-| **Responsive Design** | Mobile-first layout with adaptive UI components for all screen sizes |
-| **Motion Design** | Framer Motion animations for page transitions, hover effects, modals, and skeleton loaders |
-| **Smooth Scrolling** | Lenis smooth scroll integration for premium feel |
-| **State Management** | Zustand stores for auth, cart, and wishlist with persistence |
-| **Data Fetching** | TanStack Query for caching, background updates, and optimistic UI |
-| **Search** | Debounced keyword search with URL-synced filters and shareable states |
-| **Toast Notifications** | Non-intrusive feedback for user actions |
+| **Responsive Design** | Mobile-first layouts for every screen size |
+| **Motion Design** | Motion and GSAP animations for page transitions, scroll sections and hover effects |
+| **Smooth Scrolling** | Lenis smooth scroll on the home page |
+| **State Management** | Zustand stores for auth, cart and wishlist, with persistence |
+| **Data Fetching** | TanStack Query for caching, background refetching and mutations |
+| **Skeleton Loaders** | Loading states for products, orders, profile and store pages |
 
 ---
 
-## Installation
+## Tech Stack
 
-```bash
-# Clone the repository
-git clone https://github.com/BazilSuhail/DiObral-Online-Marketplace.git
-cd DiObral-Online-Marketplace
+**Frontend:** [![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat-square&logo=react&logoColor=white)](https://react.dev/) [![Vite](https://img.shields.io/badge/Vite-8.3.8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3.5-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/) [![React Router](https://img.shields.io/badge/React_Router-7.18.5-CA4245?style=flat-square&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
 
-# Install dependencies
-bun install
-```
+**State & data:** [![TanStack Query](https://img.shields.io/badge/TanStack_Query-5.107.1-FF4154?style=flat-square&logo=reactquery&logoColor=white)](https://tanstack.com/query) [![Zustand](https://img.shields.io/badge/Zustand-5.1.0-433E38?style=flat-square)](https://zustand.docs.pmnd.rs/) [![Axios](https://img.shields.io/badge/Axios-1.21.1-5A29E4?style=flat-square&logo=axios&logoColor=white)](https://axios-http.com/)
+
+**Motion & UI:** [![Motion](https://img.shields.io/badge/Motion-12.43.0-ED5A9F?style=flat-square&logo=framer&logoColor=white)](https://motion.dev/) [![GSAP](https://img.shields.io/badge/GSAP-3.15.1-88CE02?style=flat-square&logo=greensock&logoColor=white)](https://gsap.com/) [![Lenis](https://img.shields.io/badge/Lenis-1.3.27-000000?style=flat-square)](https://lenis.darkroom.engineering/) [![React Icons](https://img.shields.io/badge/React_Icons-5.7.0-E91E63?style=flat-square)](https://react-icons.github.io/react-icons/)
+
+**Payments:** [![Stripe.js](https://img.shields.io/badge/Stripe.js-9.17.0-635BFF?style=flat-square&logo=stripe&logoColor=white)](https://stripe.com/docs/js) [![Stripe React](https://img.shields.io/badge/Stripe_React-6.12.0-635BFF?style=flat-square&logo=stripe&logoColor=white)](https://stripe.com/docs/stripe-js/react)
+
+**Tooling:** [![Oxlint](https://img.shields.io/badge/Oxlint-1.94.0-000000?style=flat-square)](https://oxc.rs/) [![Bun](https://img.shields.io/badge/Bun-1.3%2B-000000?style=flat-square&logo=bun&logoColor=white)](https://bun.sh/)
+
+---
+
+## Getting Started
 
 ### Prerequisites
 
 | Tool | Version |
 |------|---------|
 | **Node.js** | Latest LTS |
-| **Bun** | 1.3+ |
-| **DiObral Server** | Running at `http://localhost:3000` |
+| **Bun** | 1.3+ (the repo uses `bun.lock`) |
+| **DiObral Server** | Running at `http://localhost:3000` ([setup guide](https://github.com/BazilSuhail/DiObral-Server/)) |
 
----
-
-## Getting Started
-
-### 1. Configure environment
+### 1. Clone and install
 
 ```bash
-cp .env.example .env
-# Edit .env with your API base URL and other config
+git clone https://github.com/BazilSuhail/DiObral-Online-Marketplace.git
+cd DiObral-Online-Marketplace
+bun install
 ```
+
+### 2. Configure the environment
+
+Create a `.env` file in the project root:
 
 ```env
 VITE_API_BASE_URL=http://localhost:3000
 ```
 
-### 2. Run the development server
+### 3. Run it
 
 ```bash
-bun run dev
-```
-
-Open [http://localhost:5173](http://localhost:5173) to view it in your browser.
-
-### 3. Lint the codebase
-
-```bash
-bun run lint
+bun run dev        # http://localhost:5173
+bun run build      # production build
+bun run preview    # serve the production build locally
+bun run lint       # Oxlint
 ```
 
 ---
 
-## Tech Stack
+## Project Structure
 
-| Technology | Purpose | Version |
-|------------|---------|---------|
-| **React** | UI Library | 19.3.0 |
-| **Vite** | Build Tool & Dev Server | 8.3.2 |
-| **Tailwind CSS** | Utility-First Styling | 4.3.3 |
-| **React Router** | Client-Side Routing | 7.18.4 |
-| **TanStack Query** | Data Fetching & Caching | 5.104.1 |
-| **Zustand** | State Management | 5.0.15 |
-| **Motion** | Animation Library | 12.43.0 |
-| **Lenis** | Smooth Scrolling | 1.3.26 |
-| **Axios** | HTTP Client | 1.20.0 |
-| **React Icons** | Icon Library | 5.7.0 |
-| **Stripe** | Payment UI | 9.17.0 / 6.12.0 |
-| **Oxlint** | Linter | 1.86.0 |
-| **Bun** | Package Manager | 1.3+ |
-| **PostCSS** | CSS Processing | 8.5.28 |
-| **Autoprefixer** | CSS Vendor Prefixes | 10.6.1 |
-
----
-
-## Functionalities
-
-### 1. Product Discovery & Browsing
-
-- **Homepage**: Hero section, animated counters, partner logos, featured products, testimonials
-- **Product Listing**: Grid/list view toggle, category filtering, price range slider, sorting, debounced search
-- **URL-Synced Filters**: Shareable/bookmarkable search states via query parameters
-- **Product Details**: Image gallery with thumbnails, size selector, quantity stepper, related products carousel
-
-### 2. Shopping Experience
-
-- **Cart Management**: Add/remove items, quantity adjustments, real-time totals, discount calculations
-- **Checkout**: Multi-step form with shipping address, order summary, and confirmation
-- **Payment**: Stripe Elements integration with payment intent flow
-- **Order Tracking**: Order history with status badges, tracking numbers, and order grouping
-
-### 3. User Accounts & Social
-
-- **Authentication**: Register/login with JWT, session persistence via Zustand
-- **Profile**: View and update profile information
-- **Wishlist**: Save/unsave products, wishlist page with persistence
-- **Follow Stores**: Follow/unfollow retailers, view followed stores
-- **Reviews**: Submit product and store reviews with star ratings
-
-### 4. Store Discovery
-
-- **Store Listing**: Browse all stores with search and pagination
-- **Store Detail**: Store hero, stats, product grid, bundles, categories, reviews
-- **Follow System**: Follow stores, view follower counts
-
-### 5. AI Shopping Assistant
-
-- **Voice/Text Input**: Toggle between typing and voice transcription
-- **Agentic Bot**: Groq-powered assistant with 10 tools for product search, cart management, and order placement
-- **Modal Widget**: Persistent assistant panel that stays open during navigation
-- **Session Persistence**: Chat history persisted in sessionStorage
-
-### 6. Design & Animation
-
-- **Framer Motion**: Page transitions, hover effects, modal animations, skeleton loaders
-- **Lenis**: Smooth scrolling for premium feel
-- **Responsive**: Mobile-first design with adaptive components
-- **Skeleton Loaders**: Loading states for products, orders, and store details
+```
+DiObral-Online-Marketplace/
+├── public/
+│   ├── diobral.webp            # Brand mark
+│   ├── home/                   # Home page assets (photos, video, sprite.svg)
+│   └── logos/                  # Partner logos
+├── src/
+│   ├── api/                    # Axios client, useApiQuery / useApiMutation hooks
+│   ├── components/
+│   │   ├── assistant/          # AI shopping assistant (dock, chat, voice, cards)
+│   │   ├── auth/               # Sign-in and sign-up layout and art
+│   │   ├── cartModal/          # Cart slide-over
+│   │   ├── checkout/           # Payment modal and Stripe payment
+│   │   ├── home/               # Home page sections (hero, journey, gallery, ...)
+│   │   ├── illustrations/      # Empty-state and 404 illustrations
+│   │   ├── layout/             # Navbar and footer
+│   │   ├── loaders/            # Skeleton loaders
+│   │   ├── productDetails/     # Product gallery, purchase panel, star rating
+│   │   ├── productReview/      # Review section
+│   │   ├── searchModal/        # Search modal
+│   │   └── ui/                 # Shared primitives (Button, Card, Badge, ...)
+│   ├── lib/                    # Image URLs, GSAP setup, observers, route meta, utils
+│   ├── pages/                  # Route-level pages (home, products, cart, checkout, ...)
+│   ├── store/                  # Zustand stores: auth, cart, wishlist
+│   ├── styles/                 # Home page theme stylesheet
+│   ├── App.jsx                 # Routes and app layout
+│   ├── main.jsx                # Entry point
+│   └── index.css               # Global Tailwind styles
+├── index.html
+├── netlify.toml                # SPA redirect rule
+├── package.json
+└── vite.config.js
+```
 
 ---
 
@@ -202,52 +169,45 @@ bun run lint
 ### Routing
 
 ```
-/ → Home
-/about → About
-/productlist/:urlCategory? → Product Listing
-/products/:id → Product Details
-/bundles → Bundle Listing
-/bundles/:id → Bundle Details
-/cart → Shopping Cart
-/checkout → Checkout
-/orders-tracking → Order History
-/orders/:id → Order Detail
-/signin → Login
-/signup → Register
-/profile → User Profile
-/wishlist → Wishlist
-/stores → Store Listing
-/stores/:slug → Store Detail
-/search → Redirects to /productlist/all
+/                              → Home
+/about                         → About
+/productlist/:urlCategory?     → Product listing
+/products/:id                  → Product details
+/bundles                       → Bundle listing
+/bundles/:id                   → Bundle details
+/cart                          → Shopping cart
+/checkout                      → Checkout
+/orders-tracking               → Order history
+/orders/:id                    → Order detail
+/signin                        → Sign in
+/signup                        → Sign up
+/profile                       → Profile
+/wishlist                      → Wishlist
+/stores                        → Store listing
+/stores/:slug                  → Store detail
+/search                        → Redirects to /productlist/all
 ```
-
-### State Management
-
-- **Zustand Stores**: `authStore`, `cartStore`, `wishlistStore`
-- **Persistence**: Auth and cart state persisted to localStorage
-- **Server Sync**: Cart synced with backend for authenticated users
 
 ### Data Fetching
 
-- **TanStack Query**: Centralized data fetching with caching, background refetching, and optimistic updates
-- **Axios**: HTTP client with interceptors for auth tokens
-- **API Adapter**: Custom hook `useApiQuery` wrapping TanStack Query for consistent error handling
+- **TanStack Query** handles caching, background refetching and mutations
+- **Axios** is the HTTP client, with interceptors that attach the auth token
+- **`useApiQuery`** wraps TanStack Query for consistent error handling
 
 ### Authentication Flow
 
-1. **Login/Register**: User submits credentials → backend returns JWT
-2. **Token Storage**: JWT stored in Zustand + localStorage
-3. **API Requests**: Axios interceptor attaches `Authorization: Bearer <token>` header
-4. **Protected Routes**: Components check `isAuthenticated` from auth store
-5. **Redirect**: Unauthenticated users redirected to `/signin`
+1. **Sign in or sign up**: the user submits credentials and the server returns a JWT
+2. **Token storage**: the token is kept in the auth store
+3. **API requests**: the Axios interceptor adds `Authorization: Bearer <token>`
+4. **Protected routes**: components check `isAuthenticated` and redirect to `/signin` when needed
 
 ### Checkout Flow
 
-1. **Browse**: User views products via `/productlist/all`
-2. **Cart**: Adds items to cart → persisted in Zustand + synced to backend
-3. **Checkout**: User enters shipping address → order created on backend
-4. **Payment**: Stripe payment intent created → user completes payment
-5. **Confirmation**: Order confirmed → redirected to order tracking
+1. **Browse**: the user views products at `/productlist/all`
+2. **Cart**: items are kept in the cart store and synced to the server
+3. **Checkout**: the user enters a shipping address and the order is created on the server
+4. **Payment**: a Stripe payment intent is created and the user completes payment
+5. **Confirmation**: the order is confirmed and the user is sent to order tracking
 
 ---
 
@@ -255,7 +215,7 @@ bun run lint
 
 | Route | Page | Description |
 |-------|------|-------------|
-| `/` | Home | Hero, featured products, testimonials, partners |
+| `/` | Home | Hero, featured collection, store spotlight, partners |
 | `/about` | About | About page |
 | `/productlist/:urlCategory?` | Products | Product listing with filters |
 | `/products/:id` | ProductDetails | Single product page |
@@ -265,8 +225,8 @@ bun run lint
 | `/checkout` | Checkout | Multi-step checkout |
 | `/orders-tracking` | Orders | Order history |
 | `/orders/:id` | OrderDetail | Single order detail |
-| `/signin` | LoginPage | User login |
-| `/signup` | RegisterPage | User registration |
+| `/signin` | LoginPage | Sign in |
+| `/signup` | RegisterPage | Sign up |
 | `/profile` | Profile | User profile |
 | `/wishlist` | Wishlist | Saved products |
 | `/stores` | RetailerStores | Store listing |
@@ -278,105 +238,21 @@ bun run lint
 
 | Store | Purpose | Persistence |
 |-------|---------|-------------|
-| **authStore** | User authentication, token, profile | `localStorage` via Zustand persist |
-| **cartStore** | Cart items, quantities, totals | `localStorage` + server sync |
-| **wishlistStore** | Wishlist items, wishlist status | Server-fetched on auth |
-
----
-
-## Project Structure
-
-```
-DiObral-Online-Marketplace/
-├── public/
-│   ├── diobral.webp
-│   ├── logos/
-│   └── placeholder.png
-├── src/
-│   ├── api/
-│   │   ├── adapter.js          # useApiQuery hook (TanStack Query wrapper)
-│   │   └── client.js           # Axios instance with interceptors
-│   ├── components/
-│   │   ├── assistant/          # AI Shopping Assistant widget
-│   │   ├── cartModal/          # Cart slide-over modal
-│   │   ├── checkout/           # Checkout form components
-│   │   ├── homePage/           # Hero, Reveal, Growth, Services, Contact, Showcase
-│   │   ├── layout/             # Navbar, Footer
-│   │   ├── loaders/            # Skeleton loaders
-│   │   ├── productReview/      # Review form and display
-│   │   ├── searchModal/        # Search modal
-│   │   └── ui/                 # Reusable UI components (Button, Badge)
-│   ├── lib/
-│   │   ├── assistantActions.js # Assistant action executor
-│   │   ├── routeMeta.js        # Page meta tags
-│   │   └── utils.js            # Utility functions
-│   ├── pages/
-│   │   ├── about/              # About page
-│   │   ├── auth/               # Login, Register
-│   │   ├── bundles/            # Bundle listing, details
-│   │   ├── cart/               # Shopping cart
-│   │   ├── checkout/           # Checkout flow
-│   │   ├── home/               # Homepage
-│   │   ├── orders/             # Order history, order detail
-│   │   ├── products/           # Product listing, product details
-│   │   ├── profile/            # User profile
-│   │   ├── retailer-stores/    # Store listing, store detail
-│   │   └── wishlist/           # Wishlist page
-│   ├── store/
-│   │   ├── authStore.js        # Auth state (Zustand)
-│   │   ├── cartStore.js        # Cart state (Zustand)
-│   │   └── wishlistStore.js    # Wishlist state (Zustand)
-│   ├── App.jsx                 # Root component with routes
-│   ├── main.jsx                # Entry point
-│   └── index.css               # Global styles
-├── .env                        # Environment variables
-├── .gitignore
-├── bun.lock
-├── index.html
-├── package.json
-├── README.md
-├── vite.config.js
-└── netlify.toml
-```
-
----
-
-## Linting
-
-This project uses **Oxlint** for fast, zero-config linting.
-
-```bash
-# Run linter
-bun run lint
-```
-
-Oxlint is configured with built-in React and React Hooks rules. No ESLint config required.
+| **authStore** | User authentication, token, profile | Zustand persist |
+| **cartStore** | Cart items, quantities, totals | Local storage and server sync |
+| **wishlistStore** | Wishlist items and status | Fetched from the server after sign-in |
 
 ---
 
 ## Contributing
 
-Contributions are welcome! Open an issue or submit a pull request — by contributing, you agree to license your work under the same terms below.
+Contributions are welcome. Open an issue to discuss a change, or send a pull request.
 
 ---
 
 ## Author
 
 **[Bazil Suhail](https://github.com/BazilSuhail/)** — [github.com/BazilSuhail](https://github.com/BazilSuhail/)
-
----
-
-## License
-
-This project is released under the **Bazil Suhail Hobby License v1.0** — see the [LICENSE](LICENSE) file for the full text.
-
-| Allowed | Not Allowed |
-|---------|-------------|
-| Personal, hobby, learning & research use | Production deployment / serving real users |
-| Copy, modify, and fork for non-commercial projects | Commercial, revenue-generating, or client work |
-| Share publicly **with credit** to Bazil Suhail | Selling or reselling the Software as a product/service |
-
-> **In short:** you are free to use DiObral Marketplace for fun, learning, and hobby projects — but **not in production or for profit** without prior written permission from **[Bazil Suhail](https://github.com/BazilSuhail/)**.
 
 ---
 
@@ -400,7 +276,7 @@ graph TB
     subgraph "UI Layer"
         ROUTER[React Router]
         COMP[Components]
-        MOTION[Framer Motion]
+        MOTION[Motion and GSAP]
         LENIS[Lenis Scroll]
     end
 
@@ -412,7 +288,6 @@ graph TB
 
     subgraph "External Services"
         SERVER[DiObral Server]
-        GROQ[Groq AI API]
         STRIPE_API[Stripe API]
     end
 
@@ -427,11 +302,9 @@ graph TB
     ADAPTER --> QUERY
     AXIOS --> SERVER
     STRIPE --> STRIPE_API
-    COMP --> GROQ
 
     style WEB fill:#61DAFB,color:#fff
     style SERVER fill:#339933,color:#fff
-    style GROQ fill:#000,color:#fff
     style STRIPE_API fill:#635BFF,color:#fff
 ```
 
@@ -446,16 +319,16 @@ sequenceDiagram
     participant I as Interceptor
     participant S as DiObral Server
 
-    U->>C: Trigger Action (e.g., add to cart)
+    U->>C: Trigger action (e.g., add to cart)
     C->>Q: useApiQuery / mutate
-    Q->>A: HTTP Request
-    A->>I: Attach Authorization Header
-    I->>S: Authenticated Request
-    S-->>I: JSON Response
-    I-->>A: Return Data
-    A-->>Q: Cache Update
-    Q-->>C: Re-render with Data
-    C-->>U: UI Updated
+    Q->>A: HTTP request
+    A->>I: Attach Authorization header
+    I->>S: Authenticated request
+    S-->>I: JSON response
+    I-->>A: Return data
+    A-->>Q: Cache update
+    Q-->>C: Re-render with data
+    C-->>U: UI updated
 ```
 
 ### Data Flow — Checkout
@@ -486,7 +359,7 @@ graph TD
     LAYOUT --> NAVBAR[Navbar]
     LAYOUT --> PAGES[Pages]
     LAYOUT --> FOOTER[Footer]
-    LAYOUT --> ASSISTANT[AssistantWidget]
+    LAYOUT --> ASSISTANT[AssistantDock]
 
     PAGES --> HOME[Home]
     PAGES --> PRODUCTS[Products]
@@ -501,11 +374,11 @@ graph TD
     PAGES --> PROFILE[Profile]
 
     HOME --> HERO[Hero]
-    HOME --> REVEAL[Reveal]
+    HOME --> MARKET[Market]
+    HOME --> STUDIO[Studio]
+    HOME --> JOURNEY[Journey]
     HOME --> GALLERY[Gallery]
-    HOME --> GROWTH[Growth]
-    HOME --> SERVICES[Services]
-    HOME --> CONTACT[Contact]
+    HOME --> MEMBERSHIP[Membership]
 
     PRODUCT_DETAIL --> IMAGE_GALLERY[Image Gallery]
     PRODUCT_DETAIL --> REVIEWS[ReviewSection]
@@ -513,7 +386,7 @@ graph TD
 
     style APP fill:#61DAFB,color:#fff
     style PAGES fill:#4ea94b,color:#fff
-    style COMPONENTS fill:#635BFF,color:#fff
+    style HOME fill:#635BFF,color:#fff
 ```
 
 ---
