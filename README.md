@@ -247,7 +247,13 @@ DiObral-Online-Marketplace/
 
 ## Contributing
 
-Contributions are welcome. Open an issue to discuss a change, or send a pull request.
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
+[![Issues Welcome](https://img.shields.io/badge/Issues-welcome-blue?style=flat-square)](CONTRIBUTING.md#reporting-issues)
+
+Contributions are welcome. Read the **[Contributing Guide](CONTRIBUTING.md)** for the workflow, code rules and pull request checklist.
+
+> [!TIP]
+> Open an issue first for anything bigger than a small fix, so we can agree on the approach before you start.
 
 ---
 
