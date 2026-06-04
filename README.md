@@ -26,6 +26,7 @@ Fork it, rebrand it, and build your own marketplace on top of it.
 | **This repo (frontend)** | [DiObral-Online-Marketplace](https://github.com/BazilSuhail/DiObral-Online-Marketplace) |
 | **Server (API)** | [DiObral-Server](https://github.com/BazilSuhail/DiObral-Server/) |
 | **Mobile app** | [DiObral-Mobile-App](https://github.com/BazilSuhail/DiObral-Mobile-App) |
+| **Admin dashboard** | [DiObral-Admin](https://github.com/BazilSuhail/DiObral-Admin) |
 
 > **DiObral** = *Digital* + *Obral* (Indonesian for "wholesale/market").
 
