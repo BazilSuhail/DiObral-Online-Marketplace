@@ -69,7 +69,7 @@ export default function LoginArt({ keyTurned = false, doorOpen = false, classNam
   return (
     <div className={`relative w-full ${className}`}>
       <style>{CSS}</style>
-      <svg viewBox="0 0 560 440" className="w-full h-auto overflow-visible" role="img" aria-label="A shopper waving hello beside a shopping bag and an opening door">
+      <svg viewBox="0 0 560 440" className="w-full h-auto max-h-[40dvh] lg:max-h-[46dvh] mx-auto overflow-visible" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A shopper waving hello beside a shopping bag and an opening door">
         <defs>
           <radialGradient id={id("blob")} cx="50%" cy="45%" r="60%">
             <stop offset="0%" stopColor="#ffffff" />
@@ -107,10 +107,10 @@ export default function LoginArt({ keyTurned = false, doorOpen = false, classNam
             <stop offset="100%" stopColor="#DC2626" stopOpacity="0.2" />
           </linearGradient>
           <filter id={id("shadow")} x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#111827" floodOpacity="0.10" />
+            <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#111827" floodOpacity="0" />
           </filter>
           <filter id={id("soft")} x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#991B1B" floodOpacity="0.16" />
+            <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#991B1B" floodOpacity="0" />
           </filter>
           <filter id={id("blur")}>
             <feGaussianBlur stdDeviation="14" />
@@ -239,8 +239,8 @@ export default function LoginArt({ keyTurned = false, doorOpen = false, classNam
             <rect x="132" y="300" width="36" height="20" rx="8" fill="#B91C1C" opacity="0.35" />
             {/* waving arm */}
             <motion.g
-              style={{ transformBox: "fill-box", transformOrigin: "10% 95%" }}
-              {...loop({ rotate: [0, -22, 6, -22, 0] }, 2.2, { repeatDelay: 0.6 })}
+              style={{ transformBox: "fill-box", transformOrigin: "0% 100%" }}
+              {...loop({ rotate: [0, 12, -6, 12, 0] }, 2.2, { repeatDelay: 0.6 })}
             >
               <path d="M182 266 C196 246 204 224 210 198" fill="none" stroke="#EF4444" strokeWidth="15" strokeLinecap="round" />
               <circle cx="211" cy="190" r="10" fill="#F5C2A3" />

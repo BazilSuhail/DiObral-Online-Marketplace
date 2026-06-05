@@ -3,9 +3,8 @@ import { useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from "motion/react";
 import { useAuthStore } from "../../store/authStore";
 import { useApiMutation } from "../../api/adapter";
-import { FiMail, FiLock, FiEye, FiEyeOff, FiArrowRight, FiTruck, FiShield, FiGift, FiCheck, FiAlertCircle, FiLogIn, FiUserPlus, FiCheckCircle, FiStar } from "react-icons/fi";
+import { FiMail, FiLock, FiEye, FiEyeOff, FiArrowRight, FiTruck, FiShield, FiGift, FiCheck, FiAlertCircle, FiLogIn, FiUserPlus, FiCheckCircle, FiStar, FiShoppingBag, FiPackage, FiHeart } from "react-icons/fi";
 import LoginArt from "../../components/auth/LoginArt";
-import AuthShowcase from "../../components/auth/AuthShowcase";
 
 function useLoopingTypewriter(phrases, typeSpeed = 50, deleteSpeed = 25, pause = 2500) {
   const [text, setText] = useState("");
@@ -95,7 +94,7 @@ export default function LoginPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="soft-page min-h-screen -mt-21 -md:mt-20 relative overflow-hidden">
+      <div className="soft-page min-h-[100dvh] -mt-21 md:-mt-20 relative overflow-x-hidden">
         {/* Animated gradient mesh */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
           {MESH.map((m, i) => (
@@ -109,23 +108,23 @@ export default function LoginPage() {
           <div className="absolute inset-0 opacity-[0.35] [background-image:radial-gradient(#D1D5DB_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8 pt-28 pb-16 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
-          {/* Hero: heading + illustration */}
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8 py-8 sm:py-10 min-h-[100dvh] grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-x-12 gap-y-6 items-center">
+          {/* Left column: heading, illustration, perks */}
           <motion.section
             variants={container}
             initial="hidden"
             animate="show"
-            className="lg:col-start-1 lg:row-start-1"
+            className="lg:col-start-1 flex flex-col gap-6"
           >
             <motion.div variants={itemAnim} className="flex items-center gap-3">
               <img src="/diobral.webp" alt="DiObral" className="w-9 h-9 object-contain" />
               <span className="text-xl font-semibold text-gray-900">DiObral</span>
-              <span className="soft-badge soft-badge-sale ml-1 hidden sm:inline-flex">
+              <span className="soft-badge soft-badge-sale ml-1 hidden sm:inline-flex shadow-none hover:shadow-none focus:shadow-none">
                 <FiStar className="h-3 w-3" /> Members
               </span>
             </motion.div>
 
-            <motion.h1 variants={itemAnim} className="mt-6 text-3xl sm:text-4xl xl:text-5xl font-semibold text-gray-900 tracking-tight leading-tight">
+            <motion.h1 variants={itemAnim} className="text-3xl xl:text-4xl font-semibold text-gray-900 tracking-tight leading-tight">
               Welcome back,{" "}
               <span className="relative inline-block text-red-600">
                 shopper.
@@ -147,17 +146,38 @@ export default function LoginPage() {
                 </motion.svg>
               </span>
             </motion.h1>
-            <motion.p variants={itemAnim} className="text-gray-500 text-sm sm:text-base mt-4 leading-relaxed min-h-[48px] max-w-lg">
+            <motion.p variants={itemAnim} className="text-gray-500 text-sm leading-relaxed max-w-lg">
               {continuousText}
-              <span className="inline-block w-[2px] h-4 bg-red-500 ml-1 align-middle animate-pulse" />
+              <span aria-hidden="true" className="inline-block w-[2px] h-4 bg-red-500 ml-1 align-middle animate-pulse" />
             </motion.p>
 
             <motion.div
               variants={itemAnim}
-              className="mt-4 mx-auto max-w-md sm:max-w-lg lg:max-w-none"
+              className="w-full max-w-none sm:max-w-2xl lg:max-w-none mx-auto"
             >
               <LoginArt keyTurned={pwFocused || doorOpen} doorOpen={doorOpen} />
             </motion.div>
+
+            {/* Perks */}
+            <motion.ul variants={container} initial="hidden" animate="show" className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {perks.map(({ icon: Icon, label }, i) => (
+                <motion.li
+                  key={label}
+                  variants={itemAnim}
+                  whileHover={{ y: -3 }}
+                  className="soft-card-inset rounded-2xl px-3 py-2.5 flex items-center gap-2 text-sm text-gray-600 shadow-none hover:shadow-none focus:shadow-none"
+                >
+                  <motion.span
+                    className="soft-icon-tile soft-icon-tile-sm flex-shrink-0 shadow-none hover:shadow-none focus:shadow-none"
+                    animate={reduce ? undefined : { y: [0, -3, 0] }}
+                    transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
+                  >
+                    <Icon className="h-3.5 w-3.5 text-red-600" />
+                  </motion.span>
+                  {label}
+                </motion.li>
+              ))}
+            </motion.ul>
           </motion.section>
 
           {/* Form card */}
@@ -165,9 +185,9 @@ export default function LoginPage() {
             initial={{ opacity: 0, y: 30, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.55, ease: "easeOut", delay: 0.1 }}
-            className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28 w-full max-w-md mx-auto"
+            className="lg:col-start-2 lg:sticky lg:top-8 lg:self-center w-[90%] mx-auto"
           >
-            <div className="soft-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            <div className="relative overflow-clip">
               <motion.div
                 aria-hidden="true"
                 className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-red-50"
@@ -175,46 +195,52 @@ export default function LoginPage() {
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               />
               <div className="relative">
-                <div className="flex items-center gap-3 mb-7">
+                <div className="flex items-start justify-between gap-4 mb-5">
+                  <div>
+                    <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">Sign in</h2>
+                    <p className="mt-1 text-sm text-gray-500">Unlock your cart and continue shopping</p>
+                    <ul className="mt-3 space-y-1.5 text-sm text-gray-600">
+                      <li className="flex items-center gap-2"><FiShoppingBag className="h-4 w-4 text-red-600 shrink-0" aria-hidden="true" />Saved carts on every device</li>
+                      <li className="flex items-center gap-2"><FiPackage className="h-4 w-4 text-red-600 shrink-0" aria-hidden="true" />Track orders in one place</li>
+                      <li className="flex items-center gap-2"><FiHeart className="h-4 w-4 text-red-600 shrink-0" aria-hidden="true" />Follow your favourite stores</li>
+                    </ul>
+                  </div>
                   <motion.span
-                    className="soft-icon-tile"
+                    className="soft-icon-tile shadow-none hover:shadow-none focus:shadow-none flex-shrink-0"
                     animate={pwFocused && !reduce ? { rotate: [0, -12, 12, 0] } : { rotate: 0 }}
                     transition={{ duration: 0.5 }}
                   >
                     <FiLock className="h-5 w-5 text-red-600" />
                   </motion.span>
-                  <div>
-                    <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">Sign in</h2>
-                    <p className="text-gray-500 text-sm">Unlock your cart and continue shopping</p>
-                  </div>
                 </div>
 
-                <AnimatePresence mode="wait">
-                  {error && (
-                    <motion.div
-                      key="err"
-                      initial={{ opacity: 0, x: 0 }}
-                      animate={{ opacity: 1, x: reduce ? 0 : [0, -8, 8, -5, 5, 0] }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.45 }}
-                      className="bg-red-50 text-red-600 text-sm px-4 py-3 rounded-2xl mb-5 ring-1 ring-red-100 shadow-soft-xs flex items-center gap-2"
-                    >
-                      <FiAlertCircle className="h-4 w-4 flex-shrink-0" />
-                      {error.response?.data?.message || "Invalid email or password"}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <motion.form onSubmit={handleSubmit} className="space-y-4" variants={container} initial="hidden" animate="show">
+                  <AnimatePresence mode="wait">
+                    {error && (
+                      <motion.div
+                        key="err"
+                        role="alert"
+                        initial={{ opacity: 0, x: 0 }}
+                        animate={{ opacity: 1, x: reduce ? 0 : [0, -8, 8, -5, 5, 0] }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.45 }}
+                        className="bg-red-50 text-red-600 text-sm px-4 py-3 rounded-2xl mb-5 ring-1 ring-red-100 flex items-center gap-2"
+                      >
+                        <FiAlertCircle className="h-4 w-4 flex-shrink-0" />
+                        {error.response?.data?.message || "Invalid email or password"}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
 
-                <motion.form onSubmit={handleSubmit} className="space-y-5" variants={container} initial="hidden" animate="show">
                   <motion.div variants={itemAnim}>
                     <label htmlFor="login-email" className="block text-sm font-semibold text-gray-700 mb-1.5">Email address</label>
                     <div className="relative group">
-                      <span className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-gray-100 flex items-center justify-center text-gray-400 group-focus-within:bg-red-50 group-focus-within:text-red-600 transition-colors">
+                      <span aria-hidden="true" className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-gray-100 flex items-center justify-center text-gray-400 group-focus-within:bg-red-50 group-focus-within:text-red-600 transition-colors">
                         <FiMail size={15} />
                       </span>
                       <input
                         id="login-email"
-                        className="soft-input w-full pl-12 pr-10"
+                        className="soft-input w-full h-11 pl-11 pr-10 bg-white border border-gray-300 focus:border-red-500 focus:ring-2 focus:ring-red-200 shadow-none hover:shadow-none focus:shadow-none"
                         type="email"
                         placeholder="you@example.com"
                         autoComplete="email"
@@ -226,6 +252,7 @@ export default function LoginPage() {
                       <AnimatePresence>
                         {/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && (
                           <motion.span
+                            aria-hidden="true"
                             initial={{ scale: 0, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0, opacity: 0 }}
@@ -241,12 +268,12 @@ export default function LoginPage() {
                   <motion.div variants={itemAnim}>
                     <label htmlFor="login-password" className="block text-sm font-semibold text-gray-700 mb-1.5">Password</label>
                     <div className="relative group">
-                      <span className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-gray-100 flex items-center justify-center text-gray-400 group-focus-within:bg-red-50 group-focus-within:text-red-600 transition-colors">
+                      <span aria-hidden="true" className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-gray-100 flex items-center justify-center text-gray-400 group-focus-within:bg-red-50 group-focus-within:text-red-600 transition-colors">
                         <FiLock size={15} />
                       </span>
                       <input
                         id="login-password"
-                        className="soft-input w-full pl-12 pr-11"
+                        className="soft-input w-full h-11 pl-11 pr-10 bg-white border border-gray-300 focus:border-red-500 focus:ring-2 focus:ring-red-200 shadow-none hover:shadow-none focus:shadow-none"
                         type={showPw ? "text" : "password"}
                         placeholder="••••••••"
                         autoComplete="current-password"
@@ -260,6 +287,7 @@ export default function LoginPage() {
                         type="button"
                         onClick={() => setShowPw(!showPw)}
                         aria-label={showPw ? "Hide password" : "Show password"}
+                        aria-pressed={showPw}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-600 transition-colors"
                       >
                         <AnimatePresence mode="wait" initial={false}>
@@ -283,7 +311,7 @@ export default function LoginPage() {
                       type="submit"
                       whileHover={{ scale: 1.015, y: -1 }}
                       whileTap={{ scale: 0.98 }}
-                      className="soft-btn soft-btn-primary soft-btn-lg w-full disabled:opacity-70 relative overflow-hidden group"
+                      className="soft-btn soft-btn-primary h-11 text-sm w-full shadow-none hover:shadow-none focus:shadow-none disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group"
                       disabled={isPending || doorOpen}
                     >
                       {!reduce && (
@@ -323,47 +351,16 @@ export default function LoginPage() {
                   </motion.div>
                 </motion.form>
 
-                {/* Perks */}
-                <motion.ul variants={container} initial="hidden" animate="show" className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {perks.map(({ icon: Icon, label }, i) => (
-                    <motion.li
-                      key={label}
-                      variants={itemAnim}
-                      whileHover={{ y: -3 }}
-                      className="soft-card-inset rounded-2xl px-3 py-2.5 flex items-center gap-2 text-xs text-gray-600"
-                    >
-                      <motion.span
-                        className="soft-icon-tile soft-icon-tile-sm flex-shrink-0"
-                        animate={reduce ? undefined : { y: [0, -3, 0] }}
-                        transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
-                      >
-                        <Icon className="h-3.5 w-3.5 text-red-600" />
-                      </motion.span>
-                      {label}
-                    </motion.li>
-                  ))}
-                </motion.ul>
-
-                <div className="relative my-6">
+                <div className="relative my-5">
                   <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-gray-200" /></div>
-                  <div className="relative flex justify-center"><span className="px-3 text-xs text-gray-500 bg-white">New to DiObral?</span></div>
+                  <div className="relative flex justify-center"><span className="px-3 text-sm text-gray-500 bg-white">New to DiObral?</span></div>
                 </div>
 
-                <Link to="/signup" className="soft-btn soft-btn-ghost w-full group">
+                <Link to="/signup" className="soft-btn soft-btn-ghost w-full group shadow-none hover:shadow-none focus:shadow-none">
                   <FiUserPlus className="h-4 w-4 transition-transform group-hover:scale-110" />Create your account
                 </Link>
               </div>
             </div>
-          </motion.div>
-
-          {/* Showcase */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.5 }}
-            className="lg:col-start-1 lg:row-start-2 min-w-0"
-          >
-            <AuthShowcase variant="login" />
           </motion.div>
         </div>
       </div>

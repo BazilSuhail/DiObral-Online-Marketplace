@@ -149,7 +149,7 @@ export default function SignupArt({ step = 0, values = {}, celebrate = false, cl
         }
       `}</style>
 
-      <svg viewBox="0 0 520 440" className="w-full h-auto overflow-visible" role="img">
+      <svg viewBox="0 0 520 440" className="w-full h-auto max-h-[38dvh] lg:max-h-[44dvh] mx-auto overflow-visible" preserveAspectRatio="xMidYMid meet" role="img">
         <defs>
           <radialGradient id={id("blob")} cx="50%" cy="45%" r="60%">
             <stop offset="0%" stopColor="#FFFFFF" />
@@ -182,10 +182,10 @@ export default function SignupArt({ step = 0, values = {}, celebrate = false, cl
             <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
           </linearGradient>
           <filter id={id("shadow")} x="-30%" y="-30%" width="160%" height="170%">
-            <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#111827" floodOpacity="0.12" />
+            <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#111827" floodOpacity="0" />
           </filter>
           <filter id={id("soft")} x="-40%" y="-40%" width="180%" height="180%">
-            <feDropShadow dx="0" dy="6" stdDeviation="6" floodColor="#DC2626" floodOpacity="0.22" />
+            <feDropShadow dx="0" dy="6" stdDeviation="6" floodColor="#DC2626" floodOpacity="0" />
           </filter>
           <filter id={id("blur")} x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="14" />

@@ -10,14 +10,6 @@ import {
   useTransform,
 } from "motion/react";
 import { FiChevronLeft, FiChevronRight, FiStar, FiZap } from "react-icons/fi";
-import {
-  floatingProducts,
-  partnerLogos,
-  showcaseCopy,
-  stats,
-  testimonials,
-  trustBadges,
-} from "./auth-data";
 
 const safeId = (id) => id.replace(/[^a-zA-Z0-9_-]/g, "");
 
@@ -235,6 +227,40 @@ function TestimonialCarousel({ reduce }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [dir, setDir] = useState(1);
+  const testimonials = [
+    {
+      id: "t1",
+      name: "Ayesha K.",
+      city: "Lahore",
+      rating: 5,
+      quote: "Ordered on Monday, wore it on Wednesday. Packaging was neat and returns were painless.",
+      tag: "Fashion",
+    },
+    {
+      id: "t2",
+      name: "Hamza R.",
+      city: "Karachi",
+      rating: 5,
+      quote: "Love following my favourite stores. I get their new drops before anyone else.",
+      tag: "Sneakers",
+    },
+    {
+      id: "t3",
+      name: "Sana M.",
+      city: "Islamabad",
+      rating: 4,
+      quote: "Checkout is quick and secure. Free delivery over Rs. 2000 keeps me coming back.",
+      tag: "Home",
+    },
+    {
+      id: "t4",
+      name: "Bilal A.",
+      city: "Faisalabad",
+      rating: 5,
+      quote: "Bundles saved me a lot on gifts. Every store I bought from was legit and fast.",
+      tag: "Bundles",
+    },
+  ];
   const count = testimonials.length;
 
   useEffect(() => {
@@ -483,7 +509,11 @@ function FloatingProducts({ reduce }) {
       aria-label="Deals on DioBral"
       role="img"
     >
-      {floatingProducts.map((p, i) => (
+      {[
+        { id: "bag", kind: "bag", name: "Tote Bag", price: "Rs. 3,490", was: "Rs. 4,990", sale: "-30%", depth: 18 },
+        { id: "sneaker", kind: "sneaker", name: "Street Runner", price: "Rs. 7,200", was: "Rs. 9,000", sale: "-20%", depth: 30 },
+        { id: "headphones", kind: "headphones", name: "Studio Buds", price: "Rs. 5,599", was: "Rs. 7,999", sale: "-30%", depth: 12 },
+      ].map((p, i) => (
         <FloatingProduct key={p.id} product={p} i={i} px={px} py={py} reduce={reduce} />
       ))}
     </div>
@@ -493,6 +523,13 @@ function FloatingProducts({ reduce }) {
 /* ---------------- Partner marquee ---------------- */
 
 function PartnerMarquee() {
+  const partnerLogos = [
+    { id: "nike", name: "Nike", src: "/logos/nike.png" },
+    { id: "adidas", name: "Adidas", src: "/logos/adidas.png" },
+    { id: "levi", name: "Levi's", src: "/logos/levi.png" },
+    { id: "boss", name: "Boss", src: "/logos/boss.png" },
+    { id: "ck", name: "Calvin Klein", src: "/logos/ck.png" },
+  ];
   const row = [...partnerLogos, ...partnerLogos];
   return (
     <div className="dsx-marquee dsx-mask overflow-hidden" aria-label="Brands on DioBral">
@@ -520,7 +557,22 @@ function PartnerMarquee() {
 
 export default function AuthShowcase({ variant = "login", className = "" }) {
   const reduce = useReducedMotion();
-  const copy = showcaseCopy[variant] || showcaseCopy.login;
+  const copy =
+    variant === "register"
+      ? {
+          eyebrow: "Join DioBral",
+          title: "One account, hundreds of verified stores",
+          subtitle:
+            "Create your free account to unlock member prices, faster checkout and order tracking from every store.",
+          highlight: "Member-only prices from day one",
+        }
+      : {
+          eyebrow: "Welcome back",
+          title: "Your favourite stores missed you",
+          subtitle:
+            "Pick up where you left off: saved carts, followed stores and fresh deals picked just for you.",
+          highlight: "New drops since your last visit",
+        };
 
   return (
     <div className={`dsx-root flex w-full min-w-0 flex-col gap-3 lg:gap-4 ${className}`}>
@@ -556,7 +608,12 @@ export default function AuthShowcase({ variant = "login", className = "" }) {
       <FloatingProducts reduce={reduce} />
 
       <div className="grid grid-cols-4 gap-2">
-        {stats.map((s) => (
+        {[
+          { id: "customers", label: "Happy customers", value: 48000, suffix: "+", decimals: 0 },
+          { id: "stores", label: "Verified stores", value: 1200, suffix: "+", decimals: 0 },
+          { id: "orders", label: "Orders delivered", value: 215000, suffix: "+", decimals: 0 },
+          { id: "rating", label: "Average rating", value: 4.8, suffix: "/5", decimals: 1 },
+        ].map((s) => (
           <StatCounter key={s.id} stat={s} reduce={reduce} />
         ))}
       </div>
@@ -569,7 +626,12 @@ export default function AuthShowcase({ variant = "login", className = "" }) {
         aria-label="Why shop with DioBral"
         className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0"
       >
-        {trustBadges.map((b, i) => (
+        {[
+          { id: "secure", title: "Secure checkout", text: "Encrypted payments" },
+          { id: "delivery", title: "Free delivery", text: "On orders over Rs. 2000" },
+          { id: "returns", title: "Easy returns", text: "7-day hassle-free" },
+          { id: "verified", title: "Verified stores", text: "Every seller reviewed" },
+        ].map((b, i) => (
           <TrustBadge key={b.id} badge={b} index={i} />
         ))}
       </ul>
