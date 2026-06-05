@@ -26,7 +26,7 @@ export default function Studio() {
   );
 
   return (
-    <section className="studio py-[clamp(48px,8vh,100px)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto" id="studio">
+    <section className="my-6 lg:my-14 studio py-[clamp(48px,8vh,100px)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto" id="studio">
       <div className="flex items-end justify-between gap-[24px]">
         <div>
           <p className="mb-[18px] font-gesso-mono text-[length:var(--fs-micro)] font-medium leading-[1] tracking-[0.16em] uppercase text-[color:var(--ink)]">Inside DiObral · Store spotlight</p>

@@ -260,7 +260,7 @@ export default function AssistantDock() {
     },
   })
 
-  live.current = { open, mode, isMobile, reduced, voice, chat, fullName, pathname }
+  live.current = { open, mode, isMobile, reduced, voice, chat, fullName, pathname, menuOpen }
 
   useEffect(() => () => clearTimeout(flashTimer.current), [])
   useEffect(() => {
@@ -367,6 +367,13 @@ export default function AssistantDock() {
   const toggleCompare = chat.compare.toggle
   const compareIds = useMemo(() => chat.compare.items.map((p) => p._id), [chat.compare.items])
 
+  // voice mode only; stable reference for the memoized list, and skipped entirely in text mode
+  const lastTurn = useMemo(() => {
+    if (mode !== "voice") return null
+    const m = chat.messages
+    return m.slice(Math.max(0, m.findLastIndex((x) => x.role === "user")))
+  }, [mode, chat.messages])
+
   const commands = useMemo(() => {
     const c = () => live.current.chat
     const list = [
@@ -403,7 +410,7 @@ export default function AssistantDock() {
         return
       }
       if (e.key === "Escape" && live.current.open && !e.defaultPrevented) {
-        if (menuOpen) {
+        if (live.current.menuOpen) {
           setMenuOpen(false)
           setConfirmClear(false)
         } else minimize()
@@ -411,11 +418,25 @@ export default function AssistantDock() {
     }
     document.addEventListener("keydown", onKey)
     return () => document.removeEventListener("keydown", onKey)
-  }, [menuOpen, minimize, openDock])
+  }, [minimize, openDock])
 
-  // keep the snap target in sync with the launcher while open (rotation, resize)
+  // press outside the open panel minimizes (not while listening; launcher keeps its own toggle)
   useEffect(() => {
     if (!open) return
+    const onDown = (e) => {
+      let t = e.target
+      if (!(t instanceof Element)) t = t?.parentElement
+      if (!t || panelRef.current?.contains(t) || launcherRef.current?.contains(t)) return
+      if (live.current.voice.state === "listening") return
+      minimize()
+    }
+    document.addEventListener("pointerdown", onDown, { passive: true })
+    return () => document.removeEventListener("pointerdown", onDown)
+  }, [open, minimize])
+
+  // keep the snap target in sync with the launcher while open on mobile (rotation, resize)
+  useEffect(() => {
+    if (!open || !isMobile) return
     let raf
     const onResize = () => {
       cancelAnimationFrame(raf)
@@ -426,7 +447,7 @@ export default function AssistantDock() {
       cancelAnimationFrame(raf)
       window.removeEventListener("resize", onResize)
     }
-  }, [open])
+  }, [open, isMobile])
 
   useEffect(() => {
     if (!peek) return
@@ -436,7 +457,6 @@ export default function AssistantDock() {
 
   if (HIDDEN_ON.includes(pathname)) return null
 
-  const lastTurn = chat.messages.slice(Math.max(0, chat.messages.map((m) => m.role).lastIndexOf("user")))
   const { label: ctxLabel, chips } = routeChips(pathname)
   const showRecent = chat.messages.length <= 1 && chat.recent.length > 0
   const showChips = mode === "text" && !input && !chat.loading && online
@@ -549,8 +569,8 @@ export default function AssistantDock() {
         )}
       </AnimatePresence>
 
-      {/* centering frame: same padding on all sides so the panel center is the viewport center */}
-      <div className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6">
+      {/* below sm: centred frame. sm and up: full-height side panel docked right (floats, no page shift) */}
+      <div className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center p-4 sm:items-stretch sm:justify-end sm:p-3">
       <AnimatePresence>
         {open && (
           <motion.section
@@ -559,22 +579,24 @@ export default function AssistantDock() {
             role="dialog"
             aria-modal="false"
             aria-label="Shopping assistant"
-            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: SNAP_SCALE, x: origin.x, y: origin.y }}
+            initial={reduced ? { opacity: 0 } : isMobile ? { opacity: 0, scale: SNAP_SCALE, x: origin.x, y: origin.y } : { opacity: 0, x: 48 }}
             animate={{ opacity: 1, scale: 1, x: 0, y: 0, transition: reduced ? fade : { ...SPRING, opacity: { duration: 0.14 } } }}
             exit={
               reduced
                 ? { opacity: 0, transition: fade }
-                : {
-                    opacity: 0,
-                    scale: SNAP_SCALE,
-                    x: origin.x,
-                    y: origin.y,
-                    transition: { ...SNAP_BACK, opacity: { duration: 0.16, delay: 0.1 } },
-                  }
+                : isMobile
+                  ? {
+                      opacity: 0,
+                      scale: SNAP_SCALE,
+                      x: origin.x,
+                      y: origin.y,
+                      transition: { ...SNAP_BACK, opacity: { duration: 0.16, delay: 0.1 } },
+                    }
+                  : { opacity: 0, x: 48, transition: { ...SNAP_BACK, opacity: { duration: 0.16 } } }
             }
-            style={{ transformOrigin: "50% 50%", boxShadow: PANEL_SHADOW }}
+            style={{ transformOrigin: isMobile ? "50% 50%" : "100% 50%", boxShadow: PANEL_SHADOW }}
             className="pointer-events-auto relative isolate flex h-[min(660px,calc(100dvh-2rem))] w-full max-w-[440px] flex-col overflow-hidden rounded-2xl
-              border border-white/60 bg-white/60 text-gray-900 backdrop-blur-2xl backdrop-saturate-150 sm:h-[min(680px,calc(100dvh-3rem))]"
+              border border-white/60 bg-white/60 text-gray-900 backdrop-blur-2xl backdrop-saturate-150 sm:h-full sm:w-[420px]"
           >
             {/* glass depth: top highlight + soft red glow, behind content */}
             <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">

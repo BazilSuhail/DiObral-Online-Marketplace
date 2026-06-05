@@ -50,10 +50,10 @@ export default function Market() {
   );
 
   return (
-    <section className="market grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] [@media(width<=820px)]:grid-cols-[minmax(0,1fr)] items-center gap-[40px] py-[clamp(64px,12vh,140px)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto" id="market">
+    <section className="my-6 lg:my-14 market grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] [@media(width<=820px)]:grid-cols-[minmax(0,1fr)] items-center gap-[40px] py-[clamp(64px,12vh,140px)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto" id="market">
       <div className="market__copy">
         <p className="mb-[18px] font-gesso-mono text-[length:var(--fs-micro)] font-medium leading-[1] tracking-[0.16em] uppercase text-[color:var(--ink)]">Marketplace</p>
-        <h2 className="split [.market_&]:text-[length:min(var(--fs-h2),4.4vw)] [@media(width<=820px)]:[.market_&]:text-[length:var(--fs-h2)] text-[length:var(--fs-h2)] font-medium leading-[1.04] tracking-[-0.035em] text-balance">
+        <h2 className="split [.market_&]:text-[length:min(var(--fs-h2),4.4vw)] [@media(width<=820px)]:[.market_&]:text-[length:var(--fs-h2)] text-[length:var(--fs-h2)] font-medium leading-[1.04] tracking-[-0.035em] min-[1024px]:[.market_&]:text-[length:min(clamp(1.9125rem,1.02rem_+_3.315vw,4.25rem),3.74vw)] text-balance">
           Browse, follow,
           <br />
           <span className="text-[color:var(--cobalt)]">& buy from every</span>
@@ -68,7 +68,7 @@ export default function Market() {
           <a className="inline-flex min-h-[clamp(44px,2.6vw_+_22px,54px)] items-center rounded-[999px] px-[clamp(18px,1.4vw,26px)] text-[length:var(--fs-sm)] font-medium whitespace-nowrap [transition:transform_0.4s_var(--ease-out),background-color_0.3s] hover:[transform:translateY(-2px)] motion-reduce:[transition:none] text-[color:var(--ink)] hover:bg-[#17140f0f]" href="#journey">Read more</a>
         </div>
       </div>
-      <div className="cascade relative h-[calc(var(--cw)_+_5_*_var(--dy)_+_40px)] [--cw:clamp(120px,14vw,290px)] [--dx:calc(var(--cw)_*_0.6)] [--dy:calc(var(--cw)_*_0.24)] [@media(width<=820px)]:[--cw:34vw] [@media(width<=820px)]:[--dx:calc(var(--cw)_*_0.42)]" ref={cascadeRef}>
+      <div className="cascade relative h-[calc(var(--cw)_+_5_*_var(--dy)_+_40px)] [--cw:clamp(120px,14vw,290px)] min-[1024px]:[--cw:clamp(102px,11.9vw,246.5px)] [--dx:calc(var(--cw)_*_0.6)] [--dy:calc(var(--cw)_*_0.24)] [@media(width<=820px)]:[--cw:34vw] [@media(width<=820px)]:[--dx:calc(var(--cw)_*_0.42)]" ref={cascadeRef}>
         <span className="cascade__chip cascade__chip--a absolute left-[calc(var(--dx)_*_0.5)] top-[4px] z-20 inline-block rounded-[999px] bg-[var(--c)] px-[12px] py-[7px] text-[length:var(--fs-xs)] leading-[1] font-medium whitespace-nowrap text-[color:var(--cream)] after:absolute after:bottom-[-6px] after:left-[12px] after:border-[6px] after:border-[#0000] after:border-t-[color:var(--c)] after:border-b-0 after:content-[''] [--c:var(--ember)]">@wishlist</span>
         <span className="cascade__chip cascade__chip--b absolute left-[calc(var(--dx)_*_2.7)] top-[calc(var(--dy)_*_1.8)] z-20 inline-block rounded-[999px] bg-[var(--c)] px-[12px] py-[7px] text-[length:var(--fs-xs)] leading-[1] font-medium whitespace-nowrap text-[color:var(--cream)] after:absolute after:bottom-[-6px] after:left-[12px] after:border-[6px] after:border-[#0000] after:border-t-[color:var(--c)] after:border-b-0 after:content-[''] [--c:var(--ink)]">@reviews</span>
         {CASCADE.map((c, i) => {

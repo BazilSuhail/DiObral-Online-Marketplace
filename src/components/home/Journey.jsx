@@ -175,7 +175,7 @@ export default function Journey() {
   }
 
   return (
-    <section className="journey py-[clamp(48px,8vh,100px)] [@media(width<=820px)]:pt-[calc(var(--section-y)_+_28px)] [@media(width<=820px)]:pb-[var(--section-y)] [html.pin-h_&]:py-0" id="journey" ref={sectionRef}>
+    <section className="my-6 lg:my-14 journey py-[clamp(48px,8vh,100px)] [@media(width<=820px)]:pt-[calc(var(--section-y)_+_28px)] [@media(width<=820px)]:pb-[var(--section-y)] [html.pin-h_&]:py-0" id="journey" ref={sectionRef}>
       <div className="journey__stage relative [html.pin-h_&]:h-[100svh] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto">
         <div className="statement text-center max-w-[23em] mx-auto relative text-statement [html.pin-h_&]:absolute [html.pin-h_&]:top-[57%] [html.pin-h_&]:left-0 [html.pin-h_&]:right-0">
           <span className="absolute top-[-46px] left-[12%] [@media(width<=820px)]:left-0 [html.pin-h_&]:top-[34%] [html.pin-h_&]:left-[-3%] z-20 inline-block rounded-[999px] bg-[var(--c)] px-[12px] py-[7px] text-[length:var(--fs-xs)] leading-[1] font-medium whitespace-nowrap text-[color:var(--cream)] after:absolute after:bottom-[-6px] after:left-[12px] after:border-[6px] after:border-[#0000] after:border-t-[color:var(--c)] after:border-b-0 after:content-[''] [--c:var(--ink)]">@shopper</span>

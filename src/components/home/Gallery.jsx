@@ -154,7 +154,7 @@ export default function Gallery() {
 
   return (
     <section
-      className="gallery py-[clamp(48px,8vh,100px)] [@media(width<=820px)]:py-[var(--section-y)] [html.pin-h_&]:py-0"
+      className="my-6 lg:my-14 gallery py-[clamp(48px,8vh,100px)] [@media(width<=820px)]:py-[var(--section-y)] [html.pin-h_&]:py-0"
       id="gallery"
       ref={sectionRef}
     >

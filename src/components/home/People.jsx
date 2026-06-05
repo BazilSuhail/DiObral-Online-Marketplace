@@ -64,7 +64,7 @@ export default function People() {
 
   return (
     <section
-      className="people py-[clamp(48px,8vh,100px)] overflow-clip [--k:1] min-[1500px]:[--k:1.25] min-[2000px]:[--k:1.5] [@media(width<=820px)]:[--k:0.62] [@media(width<=820px)]:pt-[calc(var(--section-y)_*_0.4)] [@media(width<=820px)]:pb-[var(--section-y)]"
+      className="my-6 lg:my-14 people py-[clamp(48px,8vh,100px)] overflow-clip [--k:1] min-[1500px]:[--k:1.25] min-[2000px]:[--k:1.5] [@media(width<=820px)]:[--k:0.62] [@media(width<=820px)]:pt-[calc(var(--section-y)_*_0.4)] [@media(width<=820px)]:pb-[var(--section-y)]"
       id="people"
       ref={sectionRef}
     >

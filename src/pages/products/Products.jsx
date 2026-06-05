@@ -283,7 +283,7 @@ export default function Products() {
                             className="group cursor-pointer"
                           >
                             <Link to={`/products/${product._id}`}>
-                              <div className="soft-card soft-card-hover rounded-3xl overflow-hidden">
+                              <div className="soft-card soft-card-hover rounded-lg overflow-hidden">
                                 <div className="relative aspect-[4/5] overflow-hidden bg-gray-100">
                                   <img src={buildImageUrl(product.image)} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                                   {hasSale && (
@@ -327,7 +327,7 @@ export default function Products() {
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.3, delay: index * 0.05 }}
                             whileHover={{ y: -2 }}
-                            className="soft-card soft-card-hover rounded-3xl overflow-hidden"
+                            className="soft-card soft-card-hover rounded-lg overflow-hidden"
                           >
                             <Link to={`/products/${product._id}`}>
                               <div className="flex items-center gap-4 p-3">

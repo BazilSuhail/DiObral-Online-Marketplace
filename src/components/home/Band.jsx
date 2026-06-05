@@ -73,7 +73,7 @@ export default function Band() {
   useEffect(() => pauseWhenOffscreen(marqueeRef.current), []);
 
   return (
-    <section className="band py-[clamp(24px,6vh,64px)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto" aria-label="Shop every store, curated bundles, secure Stripe checkout">
+    <section className="my-6 lg:my-14 band py-[clamp(24px,6vh,64px)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto" aria-label="Shop every store, curated bundles, secure Stripe checkout">
       <div className="band__panel relative h-[clamp(320px,56vh,640px)] overflow-hidden rounded-[var(--r-lg)] bg-[var(--lilac)]" ref={panelRef}>
         <div className="band__marquee flex overflow-hidden pt-[clamp(18px,3vh,30px)]" aria-hidden="true" ref={marqueeRef}>
           <MarqueeTrack />

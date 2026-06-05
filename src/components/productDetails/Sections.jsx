@@ -23,7 +23,7 @@ export function StoreCard({ store }) {
       {store?.slug && (
         <Link
           to={`/stores/${store.slug}`}
-          className="soft-btn soft-btn-ghost soft-btn-sm min-h-[44px] shrink-0"
+          className="soft-btn soft-btn-ghost shadow-none hover:shadow-none border border-gray-200 soft-btn-sm min-h-[44px] shrink-0"
         >
           Visit store <FiArrowRight className="h-4 w-4" />
         </Link>
@@ -40,7 +40,7 @@ export function TrustGrid() {
     { Svg: TruckSvg, label: "Fast delivery" },
   ]
   return (
-    <div className="grid grid-cols-3 gap-2 sm:gap-4">
+    <div className="grid grid-cols-3 gap-4">
       {items.map(({ Svg, label }) => (
         <div key={label} className="flex flex-col items-center gap-1.5 text-center">
           <Svg size={32} className="sm:hidden" />
@@ -76,7 +76,7 @@ function Panel({ title, children, defaultOpen = false }) {
             transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
             className="overflow-hidden"
           >
-            <div className="pb-5 text-sm leading-relaxed text-gray-600">{children}</div>
+            <div className="pb-4 text-sm leading-relaxed text-gray-600">{children}</div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -91,7 +91,7 @@ export function DetailsAccordion({ description, onOpenModal }) {
       {has && (
         <Panel title="Description" defaultOpen>
           <p className="whitespace-pre-wrap">{description}</p>
-          <button type="button" onClick={onOpenModal} className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-red-600 hover:text-red-700">
+          <button type="button" onClick={onOpenModal} className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-red-600 hover:text-red-700">
             <FiMaximize2 className="h-3.5 w-3.5" /> Open full details
           </button>
         </Panel>
@@ -116,17 +116,17 @@ export function RelatedCarousel({ items, toUrl }) {
   }
   return (
     <div>
-      <div className="mb-5 flex items-center justify-between gap-3">
+      <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="soft-section-title text-xl font-semibold text-gray-900">
-          <span className="soft-icon-tile soft-icon-tile-sm"><FiPackage className="h-4 w-4" /></span>
+          <span className="soft-icon-tile shadow-none soft-icon-tile-sm"><FiPackage className="h-4 w-4" /></span>
           You might also like
         </h2>
         <div className="flex items-center gap-2">
           <Link to="/productlist/all" className="mr-1 hidden items-center gap-1 text-xs font-semibold text-red-600 hover:text-red-700 sm:inline-flex">
             Explore all <FiArrowRight className="h-3.5 w-3.5" />
           </Link>
-          <button type="button" aria-label="Previous" onClick={() => scroll(-1)} className="soft-icon-btn flex h-10 w-10 items-center justify-center text-gray-700"><FiChevronLeft className="h-5 w-5" /></button>
-          <button type="button" aria-label="Next" onClick={() => scroll(1)} className="soft-icon-btn flex h-10 w-10 items-center justify-center text-gray-700"><FiChevronRight className="h-5 w-5" /></button>
+          <button type="button" aria-label="Previous" onClick={() => scroll(-1)} className="soft-icon-btn shadow-none hover:shadow-none flex h-10 w-10 items-center justify-center text-gray-700"><FiChevronLeft className="h-5 w-5" /></button>
+          <button type="button" aria-label="Next" onClick={() => scroll(1)} className="soft-icon-btn shadow-none hover:shadow-none flex h-10 w-10 items-center justify-center text-gray-700"><FiChevronRight className="h-5 w-5" /></button>
         </div>
       </div>
       <div ref={ref} className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -137,10 +137,10 @@ export function RelatedCarousel({ items, toUrl }) {
           const now = sale ? p * (1 - pct / 100) : p
           return (
             <Link key={rp._id} to={`/products/${rp._id}`} className="group w-[46%] shrink-0 snap-start sm:w-[30%] lg:w-[23%]">
-              <motion.div whileHover={{ y: -4 }} className="soft-card soft-card-hover overflow-hidden rounded-3xl">
+              <motion.div whileHover={{ y: -4 }} className="soft-card soft-card-hover shadow-none hover:shadow-none border border-gray-200/60 overflow-hidden rounded-3xl">
                 <div className="relative aspect-4/5 overflow-hidden bg-gray-200">
                   <img src={toUrl(rp.image)} alt={rp.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  {sale && <span className="soft-badge soft-badge-sale absolute left-2 top-2">-{pct}%</span>}
+                  {sale && <span className="soft-badge soft-badge-sale shadow-none absolute left-2 top-2">-{pct}%</span>}
                 </div>
                 <div className="space-y-1 p-3.5">
                   <p className="truncate text-sm font-semibold text-gray-900">{rp.name}</p>
@@ -173,7 +173,7 @@ export function StickyCartBar({ visible, name, imgSrc, displayPrice, size, state
           animate={reduce ? { opacity: 1 } : { y: 0 }}
           exit={reduce ? { opacity: 0 } : { y: "110%" }}
           transition={reduce ? { duration: 0.15 } : SPRING}
-          className="fixed inset-x-0 bottom-0 z-40 rounded-t-3xl bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_-12px_rgba(0,0,0,0.2)] backdrop-blur"
+          className="fixed inset-x-0 bottom-0 z-40 rounded-t-3xl bg-white/95 pb-[env(safe-area-inset-bottom)] border-t border-gray-200 backdrop-blur"
         >
           <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <img src={imgSrc} alt="" className="h-12 w-12 shrink-0 rounded-2xl bg-gray-200 object-cover" />

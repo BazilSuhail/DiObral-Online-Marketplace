@@ -228,7 +228,7 @@ export default function Checkout() {
 
   return (
     <main className="soft-page">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
           <h1 className="soft-section-title text-3xl font-semibold text-gray-900"><span className="soft-icon-tile"><FiLock className="h-5 w-5" /></span>Checkout</h1>
           <p className="text-gray-500 mt-2 flex items-center gap-1.5"><FiShield className="h-4 w-4 text-red-500" />Review your order and complete purchase</p>

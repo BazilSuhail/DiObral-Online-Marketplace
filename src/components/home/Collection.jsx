@@ -50,7 +50,7 @@ export default function Collection() {
 
   return (
     <section
-      className="collection grid grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] items-end gap-[clamp(28px,4vw,56px)] py-[clamp(56px,10vh,120px)] [@media(width<=820px)]:grid-cols-[minmax(0,1fr)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto"
+      className="my-6 lg:my-14 collection grid grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] items-end gap-[clamp(28px,4vw,56px)] py-[clamp(56px,10vh,120px)] [@media(width<=820px)]:grid-cols-[minmax(0,1fr)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto"
       id="collection"
     >
       <div className="collection__copy">

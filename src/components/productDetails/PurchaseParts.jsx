@@ -35,7 +35,7 @@ export function PriceBlock({ price, displayPrice, hasSale, salePct, savings }) {
       {hasSale && (
         <>
           <span className="text-base font-medium text-gray-400 line-through">{formatRs(price)}</span>
-          <span className="soft-badge soft-badge-sale">Save {formatRs(savings)} ({salePct}%)</span>
+          <span className="soft-badge soft-badge-sale shadow-none">Save {formatRs(savings)} ({salePct}%)</span>
         </>
       )}
     </div>
@@ -54,7 +54,7 @@ function SizeGuidePopover({ onClose }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.2, ease: EASE }}
-      className="soft-card-inset mt-3 rounded-2xl p-4"
+      className="soft-card-inset shadow-none mt-3 rounded-2xl p-4"
     >
       <div className="mb-2 flex items-center justify-between">
         <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Generic size guide (cm)</p>
@@ -89,7 +89,7 @@ export function SizeSelector({ sizes, value, onChange, error, shakeKey = 0 }) {
   const [guide, setGuide] = useState(false)
   return (
     <div>
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-4 flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">
           Size: <span className="text-gray-900">{value || "Select"}</span>
         </span>
@@ -121,7 +121,7 @@ export function SizeSelector({ sizes, value, onChange, error, shakeKey = 0 }) {
               whileTap={reduce ? undefined : { scale: 0.92 }}
               onClick={() => onChange(s)}
               className={`relative flex h-12 min-w-12 items-center justify-center rounded-2xl px-3 text-sm font-semibold transition-colors ${
-                active ? "text-white" : "soft-chip text-gray-700"
+                active ? "text-white" : "soft-chip shadow-none hover:shadow-none text-gray-700"
               }`}
             >
               {active && (
@@ -165,7 +165,7 @@ export function QuantityStepper({ value, onChange, max, disabled }) {
   const minusOff = disabled || value <= 1
   const plusOff = disabled || value >= max
   return (
-    <div className={`soft-card-inset flex h-14 items-center rounded-2xl p-1 ${disabled ? "opacity-60" : ""}`}>
+    <div className={`soft-card-inset shadow-none flex h-14 items-center rounded-2xl p-1 ${disabled ? "opacity-60" : ""}`}>
       <button
         type="button" aria-label="Decrease quantity" disabled={minusOff} onClick={() => set(value - 1)}
         className="flex h-11 w-11 items-center justify-center rounded-xl text-gray-700 transition-colors hover:bg-white disabled:opacity-40"
@@ -245,7 +245,7 @@ export function AddToCartButton({ state = "idle", disabled, onClick, label = "Ad
       } ${
         soldOut
           ? "cursor-not-allowed bg-gray-200 text-gray-500"
-          : "text-white shadow-lg shadow-red-600/25"
+          : "text-white"
       } ${className}`}
     >
       <AnimatePresence mode="popLayout" initial={false}>
@@ -297,8 +297,8 @@ export function ShippingProgress({ subtotal }) {
   const unlocked = pct >= 100
   const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal)
   return (
-    <div className="soft-card-inset rounded-2xl p-4">
-      <div className="mb-2.5 flex items-center gap-2 text-sm font-semibold text-gray-800">
+    <div className="soft-card-inset shadow-none rounded-2xl p-4">
+      <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-800">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={unlocked ? "ok" : "truck"}
@@ -333,7 +333,7 @@ export function DeliveryEstimate() {
   }
   return (
     <div className="flex items-center gap-3 text-sm text-gray-600">
-      <span className="soft-icon-tile soft-icon-tile-sm"><FiCalendar className="h-4 w-4" /></span>
+      <span className="soft-icon-tile shadow-none soft-icon-tile-sm"><FiCalendar className="h-4 w-4" /></span>
       <p>
         Arrives <span className="font-semibold text-gray-900">{fmt(3)} – {fmt(6)}</span>
       </p>

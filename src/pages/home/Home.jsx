@@ -97,10 +97,10 @@ export default function Home() {
       <main id="main" ref={mainRef} className="overflow-x-clip [@media(width<=820px)]:[--section-y:clamp(32px,5vw_+_16px,60px)]">
         <Hero />
         <Market />
+        <People />
         <Studio />
         <Trust />
         <Journey />
-        <People />
         <Stories />
         <Collection />
         <Gallery />

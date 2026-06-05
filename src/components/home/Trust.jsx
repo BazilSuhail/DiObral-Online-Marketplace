@@ -28,7 +28,7 @@ export default function Trust() {
   useEffect(() => pauseWhenOffscreen(marqueeRef.current), []);
 
   return (
-    <section className="trust py-[clamp(56px,10vh,120px)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto" aria-labelledby="trust-title">
+    <section className="my-6 lg:my-14 trust py-[clamp(56px,10vh,120px)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto" aria-labelledby="trust-title">
       <h2
         className="tracking-[-0.03em] text-[length:clamp(1.6rem,1.1rem_+_1.6vw,2.75rem)] font-[500]"
         id="trust-title"

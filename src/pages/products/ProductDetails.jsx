@@ -39,7 +39,7 @@ const rise = {
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
 }
 
-const cardCls = "soft-card rounded-3xl p-5 sm:p-7"
+const cardCls = "soft-card rounded-3xl p-5 sm:p-7 shadow-none hover:shadow-none border border-gray-200/60"
 
 function Reveal({ children, className = "" }) {
   const reduce = useReducedMotion()
@@ -140,7 +140,7 @@ export default function ProductDetailPage() {
     const notFound = error?.response?.status === 404
     return (
       <main className="soft-page flex items-center justify-center px-4 py-10">
-        <div className="soft-card flex w-full max-w-lg flex-col items-center rounded-3xl px-6 py-12 text-center">
+        <div className="soft-card shadow-none hover:shadow-none border border-gray-200/60 flex w-full max-w-lg flex-col items-center rounded-3xl px-6 py-12 text-center">
           {notFound ? <NotFound size={220} className="mb-6" /> : <ErrorState size={220} className="mb-6" />}
           <h2 className="text-xl font-semibold text-gray-900">
             {notFound ? "Product not found" : "We couldn't load this product"}
@@ -151,10 +151,10 @@ export default function ProductDetailPage() {
               : "Something went wrong while loading this product. Please try again."}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <button type="button" onClick={() => navigate(-1)} className="soft-btn soft-btn-ghost">
+            <button type="button" onClick={() => navigate(-1)} className="soft-btn soft-btn-ghost shadow-none hover:shadow-none border border-gray-200">
               <FiArrowLeft className="h-4 w-4" /> Go back
             </button>
-            <button type="button" onClick={() => window.location.reload()} className="soft-btn soft-btn-primary">
+            <button type="button" onClick={() => window.location.reload()} className="soft-btn soft-btn-primary shadow-none hover:shadow-none">
               <FiRefreshCw className="h-4 w-4" /> Try again
             </button>
             <Link to="/productlist/all" className="text-sm font-semibold text-red-600 hover:text-red-700">
@@ -216,7 +216,7 @@ export default function ProductDetailPage() {
               imageRef={imageRef}
             />
             {soldOut && (
-              <p className="mt-3 px-4 text-center text-xs font-medium text-gray-500 sm:px-6 lg:px-0 lg:text-left">
+              <p className="mt-4 px-4 text-center text-xs font-medium text-gray-500 sm:px-6 lg:px-0 lg:text-left">
                 Save to wishlist to find it later
               </p>
             )}
@@ -225,12 +225,12 @@ export default function ProductDetailPage() {
           {/* Right column */}
           <motion.div
             variants={stagger} initial="hidden" animate="show"
-            className="flex flex-col gap-5 lg:col-span-5"
+            className="flex flex-col gap-6 lg:col-span-5"
           >
             {/* Info */}
             <motion.div variants={rise} className={cardCls}>
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="soft-chip inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <span className="soft-chip shadow-none hover:shadow-none inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold">
                   <FiTag className="h-3 w-3" /> {categoryName}
                 </span>
                 <StockNotice stock={stock} />
@@ -239,7 +239,7 @@ export default function ProductDetailPage() {
                 {product.name}
               </h1>
 
-              <a href="#reviews" onClick={goReviews} className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-sm">
+              <a href="#reviews" onClick={goReviews} className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm">
                 <StarRating rating={rating} />
                 {reviewCount > 0 ? (
                   <span className="font-semibold text-gray-700 underline-offset-2 hover:underline">
@@ -250,12 +250,12 @@ export default function ProductDetailPage() {
                 )}
               </a>
 
-              <div className="mt-3">
+              <div className="mt-4">
                 <PriceBlock price={price} displayPrice={displayPrice} hasSale={hasSale} salePct={salePct} savings={savings} />
               </div>
 
               {hasDescription && (
-                <div className="mt-4 space-y-1">
+                <div className="mt-4 space-y-2">
                   <p className="line-clamp-3 text-sm leading-relaxed text-gray-600">{product.description}</p>
                   <button
                     type="button"
@@ -269,7 +269,7 @@ export default function ProductDetailPage() {
             </motion.div>
 
             {/* Purchase */}
-            <motion.div variants={rise} className={`${cardCls} space-y-5`}>
+            <motion.div variants={rise} className={`${cardCls} space-y-4`}>
               {hasSizes && (
                 <div id="size-selector" className="scroll-mt-28">
                   <SizeSelector
@@ -283,13 +283,13 @@ export default function ProductDetailPage() {
               )}
 
               {soldOut && (
-                <div className="soft-card-inset flex flex-col items-center rounded-2xl px-4 py-5 text-center">
+                <div className="soft-card-inset shadow-none flex flex-col items-center rounded-2xl p-4 text-center">
                   <HangerSvg size={96} />
                   <p className="mt-1 text-sm font-semibold text-gray-900">Sold out for now</p>
                 </div>
               )}
 
-              <div ref={ctaRef} className="flex items-stretch gap-3">
+              <div ref={ctaRef} className="flex items-stretch gap-4">
                 <QuantityStepper value={quantity} onChange={setQuantity} max={Math.max(1, stock)} disabled={soldOut} />
                 <AddToCartButton state={state} onClick={run} disabled={soldOut} soldOut={soldOut} label={ctaLabel} />
               </div>
@@ -319,12 +319,12 @@ export default function ProductDetailPage() {
 
         {/* Reviews */}
         <Reveal className="mt-8 lg:mt-10">
-          <div id="reviews" className={`${cardCls} scroll-mt-24`}>
+          <div id="reviews" className="scroll-mt-24">
             <h2 className="soft-section-title text-xl font-semibold text-gray-900">
-              <span className="soft-icon-tile soft-icon-tile-sm"><FiMessageSquare className="h-4 w-4" /></span>
+              <span className="soft-icon-tile shadow-none soft-icon-tile-sm"><FiMessageSquare className="h-4 w-4" /></span>
               Customer ratings &amp; reviews
             </h2>
-            <p className="mb-6 mt-1 text-xs text-gray-500">Verified customer feedback and experiences</p>
+            <p className="mb-4 mt-1 text-xs text-gray-500">Verified customer feedback and experiences</p>
             <ReviewSection productId={id} modal={false} />
           </div>
         </Reveal>
@@ -368,7 +368,7 @@ export default function ProductDetailPage() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 30, scale: 0.95 }}
               transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="fixed inset-x-4 top-[8%] max-w-xl mx-auto bg-white rounded-3xl shadow-2xl z-50 overflow-hidden border border-gray-100 max-h-[80vh] flex flex-col"
+              className="fixed inset-x-4 top-[8%] max-w-xl mx-auto bg-white rounded-3xl z-50 overflow-hidden border border-gray-100 max-h-[80vh] flex flex-col"
             >
               <div className="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between flex-shrink-0">
                 <h3 className="text-base font-semibold text-gray-900 flex items-center gap-2">
@@ -416,7 +416,7 @@ export default function ProductDetailPage() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="fixed top-6 right-6 z-50 bg-gray-900 text-white px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2 text-xs font-semibold"
+            className="fixed top-6 right-6 z-50 bg-gray-900 text-white px-4 py-2.5 rounded-xl flex items-center gap-2 text-xs font-semibold"
           >
             <FiCheck className="w-4 h-4 text-emerald-400" /> Link copied to clipboard
           </motion.div>

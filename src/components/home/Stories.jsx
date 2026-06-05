@@ -72,7 +72,7 @@ export default function Stories() {
   );
 
   return (
-    <section className="stories py-[clamp(64px,12vh,140px)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto" id="stories">
+    <section className="my-6 lg:my-14 stories py-[clamp(64px,12vh,140px)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto" id="stories">
       <p className="mb-[18px] font-gesso-mono text-[length:var(--fs-micro)] font-medium leading-[1] tracking-[0.16em] uppercase text-[color:var(--ink)] text-center">
         Built for every <span className="text-[color:var(--cobalt)]">order</span>
       </p>

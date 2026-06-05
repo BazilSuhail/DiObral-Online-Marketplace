@@ -48,7 +48,7 @@ export default function Membership() {
 
   return (
     <section
-      className="membership grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-[40px] py-[clamp(64px,12vh,140px)] [@media(width<=820px)]:grid-cols-[minmax(0,1fr)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto"
+      className="my-6 lg:my-14 membership grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-[40px] py-[clamp(64px,12vh,140px)] [@media(width<=820px)]:grid-cols-[minmax(0,1fr)] [@media(width<=820px)]:py-[var(--section-y)] w-[min(100%_-_2_*_var(--gutter),var(--max))] mx-auto"
       id="membership"
     >
       <div>
